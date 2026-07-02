@@ -1,0 +1,20 @@
+{
+	"name": "Minimal Header",
+	"description": "Centered logo with three-link primary nav on the left and search/account/bag icons on the right. Links use an underline that animates from right-to-left on hover; bag icon carries a count badge.",
+	"adapter": {
+		"kind": "chrome-header",
+		"source": "component.vue",
+		"shopware": "shopware-adapter.vue",
+		"css": "component.css"
+	},
+	"fields": [
+		{
+			"key": "links",
+			"type": "array<string>",
+			"description": "Primary nav labels (up to 3)."
+		},
+		{ "key": "brand", "type": "string", "description": "Wordmark." },
+		{ "key": "est", "type": "string", "description": "Established year tag." },
+		{ "key": "bagCount", "type": "string", "description": "Items in bag." }
+	]
+}

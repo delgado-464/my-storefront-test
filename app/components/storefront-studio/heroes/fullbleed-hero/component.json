@@ -1,0 +1,44 @@
+{
+	"name": "Fullbleed Hero",
+	"description": "Atmospheric magazine cover. Image fills the viewport; chapter rail at the top, coordinates at the corner, headline anchored bottom-left with italic emphasis line, animated scroll-cue at the side.",
+	"fields": [
+		{ "key": "image", "type": "url", "description": "Cover image." },
+		{
+			"key": "chapter",
+			"type": "string",
+			"description": "Top-left rail label (e.g. 'Chapter 04')."
+		},
+		{
+			"key": "edition",
+			"type": "string",
+			"description": "Edition tag after the rail line."
+		},
+		{
+			"key": "coord",
+			"type": "string",
+			"description": "Top-right coordinate or location string."
+		},
+		{
+			"key": "eyebrow",
+			"type": "string",
+			"description": "Small label above the title."
+		},
+		{
+			"key": "titleA",
+			"type": "string",
+			"description": "First headline line."
+		},
+		{
+			"key": "titleB",
+			"type": "string",
+			"description": "Second headline line (rendered italic)."
+		},
+		{ "key": "cta.label", "type": "string", "description": "CTA label." },
+		{ "key": "cta.href", "type": "url", "description": "CTA destination." },
+		{
+			"key": "byline",
+			"type": "string",
+			"description": "Italic photo / location byline."
+		}
+	]
+}

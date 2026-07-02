@@ -1,0 +1,43 @@
+{
+	"name": "Portrait Spotlight",
+	"description": "Magazine-style product grid. Tall 3:4 portraits, large heading-font product name, manufacturer rail, prominent price with CTA. Three columns on desktop, one on mobile — built to feature six to nine pieces, not a long catalog.",
+	"adapter": {
+		"kind": "shopware-product-list",
+		"source": "component.vue",
+		"shopware": "shopware-adapter.vue",
+		"css": "component.css",
+		"dataKinds": ["collection-products", "products"]
+	},
+	"fields": [
+		{ "key": "rail", "type": "string", "description": "Eyebrow rail." },
+		{ "key": "title", "type": "string", "description": "Section title." },
+		{
+			"key": "intro",
+			"type": "string",
+			"description": "Short paragraph under the title."
+		},
+		{
+			"key": "items",
+			"type": "array<item>",
+			"description": "Featured products (recommended 3–9)."
+		},
+		{ "key": "items[].href", "type": "url", "description": "Product link." },
+		{
+			"key": "items[].image",
+			"type": "url",
+			"description": "Tall 3:4 product image."
+		},
+		{
+			"key": "items[].eyebrow",
+			"type": "string",
+			"description": "Small label above the name (e.g. manufacturer or collection)."
+		},
+		{ "key": "items[].name", "type": "string", "description": "Product name." },
+		{
+			"key": "items[].price",
+			"type": "string",
+			"description": "Formatted price."
+		},
+		{ "key": "items[].cta", "type": "string", "description": "CTA label." }
+	]
+}

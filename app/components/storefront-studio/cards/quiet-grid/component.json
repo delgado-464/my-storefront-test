@@ -1,0 +1,32 @@
+{
+	"name": "Quiet Grid",
+	"description": "Minimal product grid for editorial brands. Square images, sans-serif name, single price line. No chips, no badges, no CTAs — the photography carries the page.",
+	"adapter": {
+		"kind": "shopware-product-list",
+		"source": "component.vue",
+		"shopware": "shopware-adapter.vue",
+		"css": "component.css",
+		"dataKinds": ["collection-products", "products"]
+	},
+	"fields": [
+		{
+			"key": "rail",
+			"type": "string",
+			"description": "Eyebrow rail above the title."
+		},
+		{ "key": "title", "type": "string", "description": "Section title." },
+		{ "key": "items", "type": "array<item>", "description": "Products." },
+		{ "key": "items[].href", "type": "url", "description": "Product link." },
+		{
+			"key": "items[].image",
+			"type": "url",
+			"description": "Square product image."
+		},
+		{ "key": "items[].name", "type": "string", "description": "Product name." },
+		{
+			"key": "items[].price",
+			"type": "string",
+			"description": "Formatted price."
+		}
+	]
+}

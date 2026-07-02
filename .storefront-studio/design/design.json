@@ -1,0 +1,531 @@
+{
+  "tokens": {
+    "--sf-color-bg": "#F5F0EB",
+    "--sf-color-fg": "#3A2B1F",
+    "--sf-color-accent": "#8B5E3C",
+    "--sf-color-surface": "#FFF8F0",
+    "--sf-color-muted": "#7A6A58",
+    "--sf-color-line": "#E2D9D1",
+    "--sf-input-bg": "#FFF8F0",
+    "--sf-input-fg": "#3A2B1F",
+    "--sf-input-border": "#C7A17A",
+    "--sf-radius-lg": "28px",
+    "--sf-radius-md": "14px",
+    "--sf-radius-sm": "7px",
+    "--sf-space-lg": "64px",
+    "--sf-space-md": "32px"
+  },
+  "fontFaces": "@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Merriweather:wght@300;400;700&display=swap');",
+  "imagery": {
+    "aesthetic": "warm",
+    "fallbackCategories": [
+      "decor",
+      "interior",
+      "still-life"
+    ],
+    "avoidCategories": [
+      "apparel",
+      "electronics",
+      "automotive",
+      "food",
+      "jewelry"
+    ],
+    "description": "Warm copper-hued interiors with wooden tables, artisanal pieces lit by natural light; minimal props, focus on handcrafted detail."
+  },
+  "chrome": {
+    "header": {
+      "type": "navigation/minimal-header",
+      "fields": {
+        "links": [
+          "Home",
+          "Collections",
+          "About",
+          "Contact"
+        ],
+        "brand": "Studio Berlin",
+        "bagCount": "0"
+      }
+    },
+    "footer": {
+      "type": "footers/mega-footer",
+      "fields": {
+        "brand": "Studio Berlin",
+        "brandLine": "Exclusive Studio",
+        "email": "info@demoshop.com",
+        "address": "Alexanderplatz 123, 10178 Berlin",
+        "cols": [
+          {
+            "label": "Shop",
+            "items": [
+              "Home",
+              "Collections",
+              "Workshops"
+            ]
+          },
+          {
+            "label": "Info",
+            "items": [
+              "About Us",
+              "Contact",
+              "Legal & Company"
+            ]
+          }
+        ],
+        "subHeading": "Stay Connected",
+        "subBody": "Follow us for the latest updates and exclusive drops.",
+        "subPlaceholder": "Your email address",
+        "subFine": "We respect your privacy.",
+        "bigWord": "Studio",
+        "copyright": "© 2024 Studio Berlin",
+        "legal": "All rights reserved."
+      }
+    },
+    "cart": {
+      "type": "cart/editorial-cart",
+      "fields": {
+        "eyebrow": "Your Cart",
+        "title": "Your Selections",
+        "emptyMessage": "Your cart is empty – start adding some pieces.",
+        "continueLabel": "Continue Shopping",
+        "subtotalLabel": "Subtotal",
+        "subtotal": "$0.00",
+        "taxNote": "Taxes calculated at checkout",
+        "checkoutLabel": "Proceed to Checkout",
+        "goToCartLabel": "View Cart"
+      }
+    }
+  },
+  "routes": [
+    {
+      "id": "home",
+      "path": "/",
+      "kind": "home",
+      "title": "Home",
+      "components": [
+        {
+          "type": "heroes/fullbleed-hero",
+          "fields": {
+            "image": "https://stock.placeholder/random/interior/warm",
+            "chapter": "Studio Berlin",
+            "edition": "2024",
+            "coord": "Berlin",
+            "eyebrow": "Studio",
+            "titleA": "Crafted",
+            "titleB": "Limited Editions",
+            "cta": {
+              "label": "Explore Collection",
+              "href": "/"
+            },
+            "byline": "Handcrafted lighting that turns intimate spaces into timeless studios."
+          }
+        },
+        {
+          "type": "editorial/manifesto",
+          "fields": {
+            "rail": "Our Story",
+            "lineA": "Handmade",
+            "lineB": "Limited",
+            "lineC": "Experience",
+            "points": [
+              {
+                "title": "Artisan Craft",
+                "body": "Each piece is meticulously handcrafted in Berlin."
+              },
+              {
+                "title": "Limited Runs",
+                "body": "Only a handful of editions ensure exclusivity."
+              },
+              {
+                "title": "Immersive Studio",
+                "body": "Visit our atelier for a behind‑the‑scenes look."
+              }
+            ],
+            "signoff": "Discover the difference."
+          }
+        },
+        {
+          "type": "cards/portrait-spotlight",
+          "data": {
+            "kind": "products",
+            "limit": 4
+          },
+          "fields": {
+            "rail": "Featured",
+            "title": "New Arrivals",
+            "intro": "Discover the latest limited‑edition pieces.",
+            "items": [
+              {
+                "href": "/products/019d27e298b279b395c84ed25a0b90e4",
+                "image": "https://valleceramicstudio.com/media/e2/7e/88/1774720614/IMG_1210-multiply3.jpg?ts=1774720614",
+                "eyebrow": "New Arrival",
+                "name": "Cobalt Bamboo Teapot",
+                "price": "$69",
+                "cta": "Shop Now"
+              },
+              {
+                "href": "/products/019d27eda0c37173963da76cf3eba99f",
+                "image": "https://valleceramicstudio.com/media/92/cd/78/1774720657/IMG_1318-4-multiply3.jpg?ts=1774720657",
+                "eyebrow": "New Arrival",
+                "name": "Soft Green",
+                "price": "$39",
+                "cta": "Shop Now"
+              },
+              {
+                "href": "/products/019d27ff3ae57bf7bf455b1b04e3deb4",
+                "image": "https://valleceramicstudio.com/media/0e/cd/5f/1774717761/Artboard 1-5-multiply.jpg?ts=1774717761",
+                "eyebrow": "New Arrival",
+                "name": "Loren",
+                "price": "$49",
+                "cta": "Shop Now"
+              },
+              {
+                "href": "/products/019d28207550736a9301261ad656bbd1",
+                "image": "https://valleceramicstudio.com/media/91/59/a5/1774718276/IMG_1355-3-multiply3.jpg?ts=1774718276",
+                "eyebrow": "New Arrival",
+                "name": "Lorem 2",
+                "price": "$29",
+                "cta": "Shop Now"
+              }
+            ]
+          }
+        },
+        {
+          "type": "features/value-props",
+          "fields": {
+            "image": "https://stock.placeholder/random/decor/warm",
+            "stamp": "✓",
+            "rail": "Why Choose Us",
+            "titleA": "Artisan",
+            "titleB": "Craft",
+            "props": [
+              {
+                "title": "Hand‑Finished",
+                "body": "Every detail is refined by skilled makers."
+              },
+              {
+                "title": "Sustainable",
+                "body": "Materials sourced responsibly for lasting beauty."
+              },
+              {
+                "title": "Story‑Driven",
+                "body": "Each collection tells a unique narrative."
+              },
+              {
+                "title": "Limited Editions",
+                "body": "Each piece is produced in a small run, ensuring exclusivity."
+              }
+            ],
+            "metric": {
+              "number": "12",
+              "label": "Months of Craft",
+              "sub": "From concept to final piece"
+            }
+          }
+        },
+        {
+          "type": "story/opening-line",
+          "fields": {
+            "rail": "Studio",
+            "wordA": "Craft",
+            "wordB": "Story",
+            "wordC": "Experience",
+            "wordD": "Heritage",
+            "wordE": "Passion",
+            "wordF": "Limited",
+            "wordG": "Edition",
+            "wordH": "Berlin",
+            "wordI": "Artisan",
+            "wordJ": "Boutique",
+            "footer": "— Studio Berlin"
+          }
+        },
+        {
+          "type": "newsletter/oversized-signup",
+          "fields": {
+            "word": "Subscribe",
+            "kicker": "Stay Updated",
+            "title": "Join Our Studio",
+            "body": "Get exclusive news on limited editions and upcoming workshops.",
+            "placeholder": "Your email address",
+            "submit": "Subscribe",
+            "perks[0]": "Early access to drops",
+            "perks[1]": "Invitations to studio events",
+            "perks[2]": "Behind‑the‑scenes stories"
+          }
+        }
+      ]
+    },
+    {
+      "id": "listing-template",
+      "path": "/collections",
+      "kind": "listing",
+      "title": "Product listing template",
+      "components": [
+        {
+          "type": "cards/quiet-grid",
+          "data": {
+            "kind": "collection-products",
+            "collectionPaths": [
+              "/lighting"
+            ],
+            "limit": 8
+          },
+          "fields": {
+            "rail": "All Collections",
+            "title": "Explore Our Limited Editions",
+            "items": [
+              {
+                "href": "/products/lighting-aurora-pendant",
+                "image": "https://stock.placeholder/random/lighting/warm",
+                "name": "Aurora Pendant Light",
+                "price": "$199"
+              },
+              {
+                "href": "/products/lighting-ember-table-lamp",
+                "image": "https://stock.placeholder/random/lighting/warm",
+                "name": "Ember Table Lamp",
+                "price": "$149"
+              },
+              {
+                "href": "/products/lighting-zenith-floor-lamp",
+                "image": "https://stock.placeholder/random/lighting/warm",
+                "name": "Zenith Floor Lamp",
+                "price": "$229"
+              },
+              {
+                "href": "/products/lighting-nova-wall-sconce",
+                "image": "https://stock.placeholder/random/lighting/warm",
+                "name": "Nova Wall Sconce",
+                "price": "$89"
+              },
+              {
+                "href": "/products/lighting-orion-chandelier",
+                "image": "https://stock.placeholder/random/lighting/warm",
+                "name": "Orion Chandelier",
+                "price": "$399"
+              },
+              {
+                "href": "/products/lighting-luna-desk-lamp",
+                "image": "https://stock.placeholder/random/lighting/warm",
+                "name": "Luna Desk Lamp",
+                "price": "$119"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "path": "/search",
+      "kind": "listing",
+      "title": "Search results template",
+      "components": [
+        {
+          "type": "search/refined-search",
+          "fields": {
+            "eyebrow": "Search",
+            "title": "Find Your Piece",
+            "helper": "Search by name, material or collection",
+            "placeholder": "Enter keywords…",
+            "buttonLabel": "Search"
+          }
+        },
+        {
+          "type": "cards/quiet-grid",
+          "data": {
+            "kind": "products",
+            "limit": 12
+          },
+          "fields": {
+            "rail": "Results",
+            "title": "Your Selections",
+            "items": [
+              {
+                "href": "/products/lighting-solaris-pendant",
+                "image": "https://stock.placeholder/random/lighting/warm",
+                "name": "Solaris Pendant",
+                "price": "$179"
+              },
+              {
+                "href": "/products/lighting-echo-table-lamp",
+                "image": "https://stock.placeholder/random/lighting/warm",
+                "name": "Echo Table Lamp",
+                "price": "$139"
+              },
+              {
+                "href": "/products/lighting-vertex-floor-lamp",
+                "image": "https://stock.placeholder/random/lighting/warm",
+                "name": "Vertex Floor Lamp",
+                "price": "$219"
+              },
+              {
+                "href": "/products/lighting-pulse-wall-sconce",
+                "image": "https://stock.placeholder/random/lighting/warm",
+                "name": "Pulse Wall Sconce",
+                "price": "$99"
+              },
+              {
+                "href": "/products/lighting-helix-chandelier",
+                "image": "https://stock.placeholder/random/lighting/warm",
+                "name": "Helix Chandelier",
+                "price": "$429"
+              },
+              {
+                "href": "/products/lighting-iris-desk-lamp",
+                "image": "https://stock.placeholder/random/lighting/warm",
+                "name": "Iris Desk Lamp",
+                "price": "$129"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "product-template",
+      "path": "/products/example-product",
+      "kind": "product",
+      "title": "Product detail template",
+      "components": [
+        {
+          "type": "product-hero/editorial-product-hero",
+          "fields": {
+            "eyebrow": "Limited Edition",
+            "variantLabel": "Select Variant",
+            "quantityLabel": "Quantity",
+            "addToCartLabel": "Add to Cart",
+            "soldOutLabel": "Sold Out",
+            "shippingNote": "Free worldwide shipping",
+            "careNote": "Hand wash only",
+            "stock": "In Stock",
+            "number": "SKU-2024-01",
+            "name": "Aurora Pendant Light",
+            "subtitle": "Limited Edition Handcrafted Lighting",
+            "image": "https://stock.placeholder/random/lighting/warm",
+            "imageCount": "5",
+            "description": "A sculptural pendant crafted from hand‑blown glass and brushed copper, casting a warm glow that transforms any space.",
+            "price": "$199",
+            "rating": "4.8",
+            "ratingCount": "27"
+          }
+        },
+        {
+          "type": "product/product-summary",
+          "fields": {
+            "title": "Example Artisan Lamp",
+            "sub": "Bespoke copper‑finished lighting",
+            "price": "$250",
+            "priceNote": "Limited run – 15 pieces",
+            "rating": "4.9",
+            "ratingCount": "27 reviews",
+            "chips": [
+              "Hand‑Finished",
+              "Sustainable",
+              "Made in Berlin"
+            ],
+            "description": "A sculptural lamp that blends warm copper tones with soft diffusion, created in our Berlin studio.",
+            "notes.composition": "100% recycled brass",
+            "notes.fit": "Suitable for table or floor",
+            "notes.care": "Dust with a soft cloth"
+          }
+        },
+        {
+          "type": "product/product-gallery",
+          "fields": {
+            "thumbs": [
+              "https://stock.placeholder/random/decor/warm",
+              "https://stock.placeholder/random/decor/warm",
+              "https://stock.placeholder/random/decor/warm",
+              "https://stock.placeholder/random/lighting/warm"
+            ],
+            "moreLabel": "+2 more views",
+            "hero": "https://stock.placeholder/random/decor/warm",
+            "captionNo": "01",
+            "captionName": "Studio View",
+            "side": "https://stock.placeholder/random/decor/warm",
+            "sideCap": "Close‑up detail"
+          }
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "path": "/about",
+      "kind": "landing",
+      "title": "About",
+      "components": [
+        {
+          "type": "editorial/manifesto",
+          "fields": {
+            "rail": "Our Philosophy",
+            "lineA": "Craft",
+            "lineB": "Story",
+            "lineC": "Experience",
+            "points": [
+              {
+                "title": "Heritage",
+                "body": "Rooted in Berlin’s artisanal traditions since 2015."
+              },
+              {
+                "title": "Craftsmanship",
+                "body": "Every piece is hand‑assembled by a small team of makers."
+              },
+              {
+                "title": "Exclusivity",
+                "body": "Limited runs ensure each item feels personal."
+              }
+            ],
+            "signoff": "Join us in the studio."
+          }
+        },
+        {
+          "type": "story/author-bio",
+          "fields": {
+            "portrait": "https://stock.placeholder/random/people/warm",
+            "caption": "Founder & Artisan",
+            "rail": "Meet the Maker",
+            "name": "Lena Fischer",
+            "role": "Founder",
+            "bio": "Lena grew up sketching in Berlin’s cobblestone streets, turning a lifelong love of metalwork into Studio Berlin’s signature limited‑edition pieces.",
+            "lives": "Berlin, Germany",
+            "trained": "Apprentice at Bauhaus Metalworks",
+            "current": "Head Designer",
+            "contact": "contact@studioberlin.com"
+          }
+        },
+        {
+          "type": "story/opening-line",
+          "fields": {
+            "rail": "Studio Berlin",
+            "wordA": "Artisan",
+            "wordB": "Heritage",
+            "wordC": "Craft",
+            "wordD": "Limited",
+            "wordE": "Edition",
+            "wordF": "Berlin",
+            "wordG": "Studio",
+            "wordH": "Story",
+            "wordI": "Boutique",
+            "wordJ": "Experience",
+            "footer": "— Since 2015"
+          }
+        },
+        {
+          "type": "newsletter/oversized-signup",
+          "fields": {
+            "word": "Subscribe",
+            "kicker": "Stay Informed",
+            "title": "Get the Latest News",
+            "body": "Be first to know about new drops and studio events.",
+            "placeholder": "Your email address",
+            "submit": "Subscribe",
+            "perks[0]": "Exclusive previews",
+            "perks[1]": "Invitations to workshops",
+            "perks[2]": "Behind‑the‑scenes stories"
+          }
+        }
+      ]
+    }
+  ]
+}

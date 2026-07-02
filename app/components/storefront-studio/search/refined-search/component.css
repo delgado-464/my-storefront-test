@@ -1,0 +1,99 @@
+.sf-rs {
+  background: var(--sf-color-bg);
+  color: var(--sf-color-fg);
+  padding: clamp(36px, 6vw, 80px) var(--sf-gutter-x) var(--sf-space-lg);
+}
+.sf-rs__inner {
+  max-width: none;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
+  gap: var(--sf-grid-gap);
+  align-items: end;
+  border-bottom: 1px solid var(--sf-color-line);
+  padding-bottom: var(--sf-space-lg);
+}
+.sf-rs__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sf-space-xs);
+}
+.sf-rs__eyebrow {
+  font-family: var(--sf-font-body);
+  font-size: var(--sf-text-eyebrow);
+  letter-spacing: var(--sf-eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--sf-color-muted);
+}
+.sf-rs__title {
+  font-size: clamp(2.15rem, 5vw, var(--sf-text-h1));
+  max-width: 12ch;
+}
+.sf-rs__helper {
+  max-width: 42ch;
+  color: var(--sf-color-muted);
+}
+.sf-rs__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sf-space-xs);
+}
+.sf-rs__label {
+  font-size: 0.78rem;
+  letter-spacing: var(--sf-eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--sf-color-muted);
+}
+.sf-rs__control {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  border: 1px solid var(--sf-input-border);
+  background: var(--sf-input-bg);
+  color: var(--sf-input-fg);
+  min-height: var(--sf-input-height);
+}
+.sf-rs__input {
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0 var(--sf-input-padding-x);
+  font-size: var(--sf-text-body);
+}
+.sf-rs__input::placeholder {
+  color: var(--sf-input-placeholder);
+}
+.sf-rs__button {
+  border: 0;
+  border-left: 1px solid var(--sf-input-border);
+  border-radius: 0;
+  background: var(--sf-color-accent);
+  color: var(--sf-color-accent-fg);
+  padding: 0 var(--sf-btn-padding-x);
+  font-size: 0.78rem;
+  letter-spacing: var(--sf-btn-tracking);
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    background var(--sf-dur-fast) var(--sf-ease),
+    color var(--sf-dur-fast) var(--sf-ease);
+}
+.sf-rs__button:hover {
+  background: var(--sf-color-fg);
+  color: var(--sf-color-bg);
+}
+@media (max-width: 760px) {
+  .sf-rs__inner {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+  .sf-rs__control {
+    grid-template-columns: 1fr;
+  }
+  .sf-rs__button {
+    min-height: calc(var(--sf-input-height) - 10px);
+    border-left: 0;
+    border-top: 1px solid var(--sf-input-border);
+  }
+}

@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Product listing template — Design preview</title>
+<style id="sf-fontfaces">@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Merriweather:wght@300;400;700&display=swap');</style>
+<style id="sf-global">/* === Reset === */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  color-scheme: var(--sf-color-scheme);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  tab-size: 4;
+}
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--sf-font-body);
+  color: var(--sf-color-fg);
+  background: var(--sf-color-bg);
+  font-size: var(--sf-text-body);
+  letter-spacing: var(--sf-body-tracking);
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--sf-font-heading);
+  font-weight: var(--sf-heading-weight);
+  letter-spacing: var(--sf-heading-tracking);
+  line-height: 1.1;
+  margin: 0;
+  text-wrap: balance;
+}
+p { margin: 0; text-wrap: pretty; }
+ul, ol { list-style: none; padding: 0; margin: 0; }
+figure, blockquote, dl, dd { margin: 0; }
+a { color: inherit; text-decoration: none; }
+img, picture, video, canvas, svg, iframe, embed, object {
+  max-width: 100%;
+  display: block;
+}
+img, video, canvas { height: auto; }
+button, input, select, textarea, optgroup {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+button, [type="button"], [type="submit"], [type="reset"] { cursor: pointer; }
+button:disabled, [type="button"]:disabled, [type="submit"]:disabled, [type="reset"]:disabled { cursor: default; }
+table { border-collapse: collapse; border-spacing: 0; }
+hr { border: 0; border-top: 1px solid currentColor; opacity: 0.15; }
+
+/* === Focus === */
+:focus { outline: 0; }
+:focus-visible {
+  outline: 2px solid var(--sf-color-accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+  transition: outline-offset 120ms ease;
+}
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+summary:focus-visible {
+  outline-offset: 4px;
+}
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline-offset: 0;
+}
+
+/* === Form controls === */
+input,
+textarea,
+select {
+  border: 1px solid var(--sf-input-border);
+  border-radius: var(--sf-input-radius);
+  background: var(--sf-input-bg);
+  color: var(--sf-input-fg);
+  min-height: var(--sf-input-height);
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--sf-input-placeholder);
+}
+
+/* === Selection === */
+::selection {
+  background: var(--sf-color-accent);
+  color: var(--sf-color-accent-fg);
+}
+
+/* === Reduced motion === */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* === Design tokens === */
+:root {
+  /* Colors */
+  --sf-color-scheme: light;
+  --sf-color-bg: #ffffff;
+  --sf-color-fg: #111111;
+  --sf-color-muted: #555555;
+  --sf-color-surface: #f4efe6;
+  --sf-color-line: #e6e1d6;
+  --sf-color-accent: #1f1c18;
+  --sf-color-accent-fg: #f4efe6;
+  --sf-input-bg: #ffffff;
+  --sf-input-fg: #111111;
+  --sf-input-border: #cfc7ba;
+  --sf-input-placeholder: #777064;
+  --sf-color-ink: #0e0c0a;       /* deep night for dark-surface components */
+  --sf-color-ink-fg: #f2ece2;    /* foreground on ink */
+  --sf-img-saturate: 0.94;       /* default image filter for editorial calm */
+
+  /* Typography */
+  --sf-font-heading: "Playfair Display", Georgia, serif;
+  --sf-font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sf-heading-weight: 500;
+  --sf-heading-tracking: -0.01em;
+  --sf-heading-style: italic;       /* override to "normal" per storefront */
+  --sf-price-style: italic;         /* product price emphasis; override to "normal" */
+  --sf-body-tracking: 0em;
+  --sf-eyebrow-tracking: 0.16em;
+
+  /* Text sizes (treated as max value when components wrap them in clamp) */
+  --sf-text-eyebrow: 0.75rem;
+  --sf-text-body: 0.95rem;
+  --sf-text-h3: 1.25rem;
+  --sf-text-h2: 2.25rem;
+  --sf-text-h1: 3.5rem;
+
+  /* Spacing scale */
+  --sf-space-xs: 8px;
+  --sf-space-sm: 16px;
+  --sf-space-md: 28px;
+  --sf-space-lg: 48px;
+  --sf-space-xl: 72px;
+
+  /* Layout — outer wrapper widths.
+     Every wrapper picks one of these two so stacked components align edge-to-edge. */
+  --sf-w-wide: 1320px;  /* default canvas: card grids, multi-image rows, mid blocks */
+  --sf-w-narrow: 720px; /* single-column prose, manifestos, centered hero copy */
+
+  /* Layout — gutters & gaps. Shared so blocks line up vertically when stacked. */
+  --sf-gutter-x: clamp(24px, 6vw, 96px);    /* horizontal block padding */
+  --sf-gutter-y: clamp(48px, 7vw, 112px);   /* vertical block padding */
+  --sf-grid-gap: clamp(24px, 3vw, 36px);    /* standard grid/flex gap */
+  --sf-grid-gap-sm: clamp(16px, 2vw, 24px); /* tighter grid gap */
+
+  /* Radii — the brand's roundedness scale.
+     `sm` is for chips, badges, micro-pills. `md` is for inline panels and surfaces.
+     `lg` is the canonical "card" radius — image tiles, product cards, lookbook frames.
+     Override `--sf-radius-lg` to 0 for a hard-edged brutalist look, or push to 28–40px for a soft, friendly brand.
+     `pill` is fully rounded (chips, CTAs, avatars). */
+  --sf-radius-sm: 4px;
+  --sf-radius-md: 10px;
+  --sf-radius-lg: 18px;
+  --sf-radius-pill: 999px;
+
+  /* Buttons */
+  --sf-btn-padding-y: 0.85rem;
+  --sf-btn-padding-x: 1.4rem;
+  --sf-btn-tracking: 0.08em;
+
+  /* Inputs */
+  --sf-input-height: 56px;
+  --sf-input-padding-x: 1rem;
+  --sf-input-radius: 0px;
+
+  /* Motion — used by component CSS for a consistent crafted feel */
+  --sf-ease: cubic-bezier(0.2, 0.7, 0.2, 1);          /* default — snappy out */
+  --sf-ease-soft: cubic-bezier(0.22, 1, 0.36, 1);     /* gentler decel */
+  --sf-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);/* small overshoot */
+  --sf-dur-fast: 180ms;
+  --sf-dur: 280ms;
+  --sf-dur-slow: 600ms;
+}
+</style>
+<style id="sf-tokens">:root {
+  --sf-color-bg: #F5F0EB;
+  --sf-color-fg: #3A2B1F;
+  --sf-color-accent: #8B5E3C;
+  --sf-color-surface: #FFF8F0;
+  --sf-color-muted: #7A6A58;
+  --sf-color-line: #E2D9D1;
+  --sf-input-bg: #FFF8F0;
+  --sf-input-fg: #3A2B1F;
+  --sf-input-border: #C7A17A;
+  --sf-radius-lg: 28px;
+  --sf-radius-md: 14px;
+  --sf-radius-sm: 7px;
+  --sf-space-lg: 64px;
+  --sf-space-md: 32px;
+}</style>
+<style id="sf-components">/* navigation/minimal-header */
+.sf-mh2 {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: 18px clamp(20px, 5vw, 56px);
+  background: var(--sf-color-bg);
+  color: var(--sf-color-fg);
+  font-family: var(--sf-font-body);
+  border-bottom: 1px solid var(--sf-color-line);
+}
+.sf-mh2__nav { display: flex; gap: clamp(16px, 3vw, 32px); }
+.sf-mh2__nav--left { justify-self: start; }
+.sf-mh2__nav--right { justify-self: end; align-items: center; }
+.sf-mh2__link {
+  position: relative;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  color: var(--sf-color-fg);
+  padding: 6px 2px;
+  text-decoration: none;
+}
+.sf-mh2__link::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 2px;
+  height: 1px;
+  background: currentColor;
+  transform-origin: right;
+  transform: scaleX(0);
+  transition: transform 360ms cubic-bezier(.2,.7,.2,1);
+}
+.sf-mh2__link:hover::after { transform-origin: left; transform: scaleX(1); }
+.sf-mh2__brand {
+  justify-self: center;
+  display: inline-flex; align-items: baseline; gap: 8px;
+  text-decoration: none;
+  color: inherit;
+}
+.sf-mh2__brand-name {
+  font-family: var(--sf-font-heading);
+  font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+  letter-spacing: 0;
+  font-weight: var(--sf-heading-weight);
+}
+.sf-mh2__brand-mark { color: var(--sf-color-accent); opacity: 0.5; }
+.sf-mh2__brand-est {
+  font-size: 0.66rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--sf-color-muted);
+  font-variant-numeric: tabular-nums;
+}
+.sf-mh2__icon, .sf-mh2__bag {
+  width: 36px; height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  display: grid; place-items: center;
+  color: var(--sf-color-fg);
+  cursor: pointer;
+  font: inherit;
+  position: relative;
+  transition: background 220ms ease, transform 220ms cubic-bezier(.2,.7,.2,1);
+}
+.sf-mh2__icon svg, .sf-mh2__bag svg { width: 18px; height: 18px; }
+.sf-mh2__icon:hover, .sf-mh2__bag:hover {
+  background: var(--sf-color-surface);
+  transform: translateY(-1px);
+}
+.sf-mh2__bag-count {
+  position: absolute;
+  top: 4px; right: 4px;
+  min-width: 16px; height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--sf-color-accent);
+  color: var(--sf-color-accent-fg);
+  font-size: 0.62rem;
+  font-variant-numeric: tabular-nums;
+  display: grid; place-items: center;
+  border: 2px solid var(--sf-color-bg);
+}
+.sf-mh2__burger {
+  display: none;
+  width: 36px; height: 36px;
+  border: 0;
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+  align-items: center; justify-content: center;
+  flex-direction: column; gap: 6px;
+  transition: background var(--sf-dur) ease;
+}
+.sf-mh2__burger span {
+  width: 18px; height: 1.5px;
+  background: var(--sf-color-fg);
+  transition: transform var(--sf-dur) var(--sf-ease);
+}
+.sf-mh2__burger:hover { background: var(--sf-color-surface); }
+.sf-mh2__burger:hover span:first-child { transform: translateX(-2px); }
+.sf-mh2__burger:hover span:last-child  { transform: translateX(2px); }
+@media (max-width: 720px) {
+  .sf-mh2__nav--left { display: none; }
+  .sf-mh2__burger { display: flex; }
+  .sf-mh2 { grid-template-columns: auto 1fr auto; }
+  .sf-mh2__brand { justify-self: center; }
+}
+
+
+/* cards/quiet-grid */
+.sf-qg {
+  background: var(--sf-color-bg);
+  color: var(--sf-color-fg);
+  padding: var(--sf-gutter-y) var(--sf-gutter-x);
+  display: flex; flex-direction: column;
+  gap: clamp(28px, 4vw, 56px);
+  max-width: var(--sf-w-wide);
+  margin: 0 auto;
+}
+.sf-qg__head {
+  display: flex; flex-direction: column;
+  gap: 10px;
+}
+.sf-qg__rail {
+  font-family: var(--sf-font-body);
+  font-size: var(--sf-text-eyebrow);
+  letter-spacing: var(--sf-eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--sf-color-muted);
+}
+.sf-qg__title {
+  font-family: var(--sf-font-heading);
+  font-weight: var(--sf-heading-weight);
+  letter-spacing: var(--sf-heading-tracking);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+.sf-qg__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: clamp(20px, 2.5vw, 32px) clamp(16px, 2vw, 24px);
+}
+.sf-qg__card {
+  display: flex; flex-direction: column;
+  gap: 14px;
+}
+.sf-qg__art {
+  display: block;
+  overflow: hidden;
+  background: var(--sf-color-surface);
+  border-radius: var(--sf-radius-md);
+}
+.sf-qg__art img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  filter: saturate(var(--sf-img-saturate));
+  transition: transform var(--sf-dur-slow) var(--sf-ease-soft);
+}
+.sf-qg__card:hover .sf-qg__art img { transform: scale(1.03); }
+.sf-qg__body {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 12px;
+  padding: 2px 4px 0;
+  color: var(--sf-color-fg);
+}
+.sf-qg__name {
+  font-family: var(--sf-font-body);
+  font-size: 0.95rem;
+  letter-spacing: var(--sf-body-tracking);
+  line-height: 1.35;
+}
+.sf-qg__price {
+  font-family: var(--sf-font-body);
+  font-size: 0.9rem;
+  color: var(--sf-color-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .sf-qg__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+
+/* footers/mega-footer */
+.sf-mg {
+  background: var(--sf-color-ink);
+  color: var(--sf-color-ink-fg);
+  padding: clamp(40px, 6vw, 88px) clamp(24px, 5vw, 80px) clamp(20px, 3vw, 32px);
+  font-family: var(--sf-font-body);
+  display: flex; flex-direction: column;
+  gap: clamp(28px, 4vw, 56px);
+}
+.sf-mg__top {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr) 1.3fr;
+  gap: clamp(20px, 3vw, 48px);
+}
+.sf-mg__brand-name {
+  display: block;
+  font-family: var(--sf-font-heading);
+  font-size: 1.7rem;
+  letter-spacing: -0.005em;
+  margin-bottom: 12px;
+}
+.sf-mg__brand-p {
+  margin: 0 0 14px;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: rgba(242,236,226,0.7);
+  max-width: 32ch;
+}
+.sf-mg__contact { display: flex; flex-direction: column; gap: 6px; }
+.sf-mg__contact-link {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 0.84rem;
+  letter-spacing: 0.02em;
+  color: rgba(242,236,226,0.85);
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+.sf-mg__contact-link svg { width: 14px; height: 14px; color: rgba(242,236,226,0.55); }
+.sf-mg__contact-link:hover { color: #fff; }
+.sf-mg__col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.sf-mg__h {
+  margin: 0 0 14px;
+  font-family: var(--sf-font-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(242,236,226,0.55);
+  font-weight: 500;
+}
+.sf-mg__col a {
+  display: inline-block;
+  font-size: 0.92rem;
+  color: rgba(242,236,226,0.85);
+  text-decoration: none;
+  padding: 4px 0;
+  position: relative;
+  transition: padding-left 280ms cubic-bezier(.2,.7,.2,1), color 200ms ease;
+}
+.sf-mg__col a::before {
+  content: '→';
+  position: absolute;
+  left: -4px;
+  opacity: 0;
+  transition: opacity 220ms ease, left 280ms cubic-bezier(.2,.7,.2,1);
+  color: var(--sf-color-accent);
+}
+.sf-mg__col a:hover {
+  padding-left: 18px;
+  color: #fff;
+}
+.sf-mg__col a:hover::before { opacity: 1; left: 0; }
+.sf-mg__sub-p {
+  margin: 0 0 12px;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: rgba(242,236,226,0.7);
+  max-width: 30ch;
+}
+.sf-mg__form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: stretch;
+  gap: 4px;
+  padding: 4px 4px 4px 14px;
+  border: 1px solid rgba(242,236,226,0.18);
+  border-radius: var(--sf-radius-pill);
+  background: rgba(242,236,226,0.05);
+  transition: border-color 220ms ease;
+}
+.sf-mg__form:focus-within { border-color: rgba(242,236,226,0.5); }
+.sf-mg__input {
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  padding: 8px 0;
+  outline: 0;
+  font-size: 0.86rem;
+  letter-spacing: 0.01em;
+}
+.sf-mg__input::placeholder { color: rgba(242,236,226,0.45); }
+.sf-mg__send {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--sf-color-ink-fg);
+  color: var(--sf-color-ink);
+  display: grid; place-items: center;
+  cursor: pointer;
+  transition: transform 240ms cubic-bezier(.2,.7,.2,1);
+}
+.sf-mg__send svg { width: 16px; height: 16px; transition: transform 280ms cubic-bezier(.2,.7,.2,1); }
+.sf-mg__send:hover { transform: rotate(-4deg) scale(1.05); }
+.sf-mg__send:hover svg { transform: translateX(2px); }
+.sf-mg__sub-fine {
+  margin: 8px 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: rgba(242,236,226,0.45);
+  font-style: italic;
+}
+.sf-mg__big {
+  font-family: var(--sf-font-heading);
+  font-size: clamp(3rem, 12vw, 12rem);
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  text-align: center;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(242,236,226,0.18);
+  white-space: nowrap;
+  margin: 0 auto;
+  user-select: none;
+}
+.sf-mg__base {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(242,236,226,0.15);
+  font-size: 0.74rem;
+  color: rgba(242,236,226,0.55);
+  letter-spacing: 0.04em;
+}
+.sf-mg__legal { list-style: none; padding: 0; margin: 0; display: inline-flex; flex-wrap: wrap; gap: 16px; }
+.sf-mg__legal a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+.sf-mg__legal a:hover { color: #fff; }
+@media (max-width: 980px) {
+  .sf-mg__top { grid-template-columns: 1fr 1fr; }
+  .sf-mg__sub { grid-column: span 2; }
+}
+@media (max-width: 540px) {
+  .sf-mg__top { grid-template-columns: 1fr; }
+  .sf-mg__sub { grid-column: auto; }
+}
+</style>
+<script src="app.js" defer></script>
+</head>
+<body>
+<main>
+<div class="sfx-instance-listing-template-0">
+<header class="sf-mh2" data-kind="navigation/minimal-header">
+  <button type="button" class="sf-mh2__burger" aria-label="Open menu">
+    <span></span><span></span>
+  </button>
+  <nav class="sf-mh2__nav sf-mh2__nav--left" aria-label="Primary">
+    <a href="#" class="sf-mh2__link" data-field="links[0]">Home</a>
+    <a href="#" class="sf-mh2__link" data-field="links[1]">Collections</a>
+    <a href="#" class="sf-mh2__link" data-field="links[2]">About</a>
+  </nav>
+
+  <a href="#" class="sf-mh2__brand" data-field="brand">Studio Berlin<span class="sf-mh2__brand-name">Atelier Aalto</span>
+    <span class="sf-mh2__brand-mark" aria-hidden="true">·</span>
+    <span class="sf-mh2__brand-est" data-field="est">Est. 2017</span>
+  </a>
+
+  <nav class="sf-mh2__nav sf-mh2__nav--right" aria-label="Account">
+    <a href="#" class="sf-mh2__icon" aria-label="Search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+    </a>
+    <a href="#" class="sf-mh2__icon" aria-label="Account">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+    </a>
+    <a href="#" class="sf-mh2__bag" aria-label="Bag">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+      <span class="sf-mh2__bag-count" data-field="bagCount">0</span>
+    </a>
+  </nav>
+</header>
+
+</div>
+
+<div class="sfx-instance-listing-template-1">
+<section class="sf-qg" data-kind="cards/quiet-grid">
+  <header class="sf-qg__head">
+    <span class="sf-qg__rail" data-field="rail">All Collections</span>
+    <h2 class="sf-qg__title" data-field="title">Explore Our Limited Editions</h2>
+  </header>
+  <ul class="sf-qg__grid" data-field="items"><li class="sf-qg__card">
+      <a class="sf-qg__art" href="/products/lighting-aurora-pendant">
+        <img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="" width="900" height="900" loading="lazy" decoding="async" />
+      </a>
+      <a class="sf-qg__body" href="#">
+        <span class="sf-qg__name" data-field="name">Aurora Pendant Light</span>
+        <span class="sf-qg__price" data-field="price">$199</span>
+      </a>
+    </li>
+<li class="sf-qg__card">
+      <a class="sf-qg__art" href="/products/lighting-ember-table-lamp">
+        <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="" width="900" height="900" loading="lazy" decoding="async" />
+      </a>
+      <a class="sf-qg__body" href="#">
+        <span class="sf-qg__name" data-field="name">Ember Table Lamp</span>
+        <span class="sf-qg__price" data-field="price">$149</span>
+      </a>
+    </li>
+<li class="sf-qg__card">
+      <a class="sf-qg__art" href="/products/lighting-zenith-floor-lamp">
+        <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="" width="900" height="900" loading="lazy" decoding="async" />
+      </a>
+      <a class="sf-qg__body" href="#">
+        <span class="sf-qg__name" data-field="name">Zenith Floor Lamp</span>
+        <span class="sf-qg__price" data-field="price">$229</span>
+      </a>
+    </li>
+<li class="sf-qg__card">
+      <a class="sf-qg__art" href="/products/lighting-nova-wall-sconce">
+        <img src="https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="" width="900" height="900" loading="lazy" decoding="async" />
+      </a>
+      <a class="sf-qg__body" href="#">
+        <span class="sf-qg__name" data-field="name">Nova Wall Sconce</span>
+        <span class="sf-qg__price" data-field="price">$89</span>
+      </a>
+    </li>
+<li class="sf-qg__card">
+      <a class="sf-qg__art" href="/products/lighting-orion-chandelier">
+        <img src="https://images.unsplash.com/photo-1517705008128-361805f42e86?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="" width="900" height="900" loading="lazy" decoding="async" />
+      </a>
+      <a class="sf-qg__body" href="#">
+        <span class="sf-qg__name" data-field="name">Orion Chandelier</span>
+        <span class="sf-qg__price" data-field="price">$399</span>
+      </a>
+    </li>
+<li class="sf-qg__card">
+      <a class="sf-qg__art" href="/products/lighting-luna-desk-lamp">
+        <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="" width="900" height="900" loading="lazy" decoding="async" />
+      </a>
+      <a class="sf-qg__body" href="#">
+        <span class="sf-qg__name" data-field="name">Luna Desk Lamp</span>
+        <span class="sf-qg__price" data-field="price">$119</span>
+      </a>
+    </li></ul>
+</section>
+
+</div>
+
+<div class="sfx-instance-listing-template-2">
+<footer class="sf-mg" data-kind="footers/mega-footer">
+  <div class="sf-mg__top">
+    <div class="sf-mg__brand">
+      <span class="sf-mg__brand-name" data-field="brand">Studio Berlin</span>
+      <p class="sf-mg__brand-p" data-field="brandLine">Exclusive Studio</p>
+      <div class="sf-mg__contact">
+        <a href="#" class="sf-mg__contact-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M21 4H3v16h18V4z"/><path d="m3 7 9 7 9-7"/></svg>
+          <span data-field="email">info@demoshop.com</span>
+        </a>
+        <a href="#" class="sf-mg__contact-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21s-7-5-7-11a7 7 0 0 1 14 0c0 6-7 11-7 11z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span data-field="address">Alexanderplatz 123, 10178 Berlin</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="sf-mg__col">
+      <h4 class="sf-mg__h" data-field="cols[0].label">Shop</h4>
+      <ul>
+        <li><a href="#" data-field="cols[0].items[0]">Home</a></li>
+        <li><a href="#" data-field="cols[0].items[1]">Collections</a></li>
+        <li><a href="#" data-field="cols[0].items[2]">Workshops</a></li>
+        <li><a href="#" data-field="cols[0].items[3]">Stores</a></li>
+        <li><a href="#" data-field="cols[0].items[4]">Stockists</a></li>
+      </ul>
+    </div>
+    <div class="sf-mg__col">
+      <h4 class="sf-mg__h" data-field="cols[1].label">Info</h4>
+      <ul>
+        <li><a href="#" data-field="cols[1].items[0]">About Us</a></li>
+        <li><a href="#" data-field="cols[1].items[1]">Contact</a></li>
+        <li><a href="#" data-field="cols[1].items[2]">Legal &amp; Company</a></li>
+        <li><a href="#" data-field="cols[1].items[3]">Size guide</a></li>
+        <li><a href="#" data-field="cols[1].items[4]">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="sf-mg__col">
+      <h4 class="sf-mg__h" data-field="cols[2].label">Society</h4>
+      <ul>
+        <li><a href="#" data-field="cols[2].items[0]">Instagram</a></li>
+        <li><a href="#" data-field="cols[2].items[1]">Are.na</a></li>
+        <li><a href="#" data-field="cols[2].items[2]">Spotify</a></li>
+        <li><a href="#" data-field="cols[2].items[3]">Soundcloud</a></li>
+        <li><a href="#" data-field="cols[2].items[4]">Newsletter</a></li>
+      </ul>
+    </div>
+
+    <div class="sf-mg__sub">
+      <h4 class="sf-mg__h" data-field="subHeading">Stay Connected</h4>
+      <p class="sf-mg__sub-p" data-field="subBody">Follow us for the latest updates and exclusive drops.</p>
+      <form class="sf-mg__form" onsubmit="return false">
+        <input type="email" class="sf-mg__input" placeholder="Your email address" />
+        <button type="submit" class="sf-mg__send" aria-label="Subscribe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+      <p class="sf-mg__sub-fine" data-field="subFine">We respect your privacy.</p>
+    </div>
+  </div>
+
+  <div class="sf-mg__big" aria-hidden="true" data-field="bigWord">Studio</div>
+
+  <div class="sf-mg__base">
+    <span class="sf-mg__copy" data-field="copyright">© 2024 Studio Berlin</span>
+    <ul class="sf-mg__legal">
+      <li><a href="#" data-field="legal[0]">Imprint</a></li>
+      <li><a href="#" data-field="legal[1]">Privacy</a></li>
+      <li><a href="#" data-field="legal[2]">Cookies</a></li>
+      <li><a href="#" data-field="legal[3]">Accessibility</a></li>
+    </ul>
+  </div>
+</footer>
+
+</div>
+</main>
+</body>
+</html>

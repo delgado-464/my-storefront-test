@@ -1,0 +1,100 @@
+.sf-aub {
+  background: var(--sf-color-bg);
+  color: var(--sf-color-fg);
+  padding: clamp(56px, 8vw, 120px) var(--sf-gutter-x);
+  max-width: var(--sf-w-wide);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(220px, 320px) 1fr;
+  gap: clamp(28px, 4vw, 64px);
+  align-items: start;
+}
+.sf-aub__portrait {
+  margin: 0;
+  display: flex; flex-direction: column;
+  gap: 10px;
+}
+.sf-aub__portrait img {
+  width: 100%; aspect-ratio: 3 / 4;
+  object-fit: cover;
+  filter: saturate(var(--sf-img-saturate)) grayscale(0.15) contrast(0.98);
+  border-radius: var(--sf-radius-lg);
+}
+.sf-aub__cap {
+  font-family: var(--sf-font-heading);
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--sf-color-muted);
+  border-left: 2px solid var(--sf-color-accent);
+  padding-left: 12px;
+}
+.sf-aub__body {
+  display: flex; flex-direction: column;
+  gap: clamp(14px, 2vw, 22px);
+}
+.sf-aub__rail {
+  font-family: var(--sf-font-body);
+  font-size: 0.78rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--sf-color-muted);
+}
+.sf-aub__name {
+  font-family: var(--sf-font-heading);
+  font-style: italic;
+  font-size: clamp(2rem, 4.4vw, 3rem);
+  letter-spacing: -0.022em;
+  line-height: 1.05;
+  color: var(--sf-color-accent);
+}
+.sf-aub__role {
+  font-family: var(--sf-font-heading);
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  color: var(--sf-color-fg);
+  max-width: 50ch;
+}
+.sf-aub__bio {
+  font-family: var(--sf-font-heading);
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
+  line-height: 1.6;
+  color: var(--sf-color-fg);
+  max-width: 60ch;
+}
+.sf-aub__list {
+  display: flex; flex-direction: column;
+  gap: 6px;
+  border-top: 1px solid var(--sf-color-line);
+  padding-top: 14px;
+}
+.sf-aub__list li {
+  display: grid;
+  grid-template-columns: 12ch 1fr;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--sf-color-line);
+  align-items: baseline;
+}
+.sf-aub__lh {
+  font-family: var(--sf-font-body);
+  font-size: 0.74rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--sf-color-muted);
+}
+.sf-aub__list li > span:last-child {
+  font-family: var(--sf-font-heading);
+  font-style: italic;
+  font-size: 0.98rem;
+  color: var(--sf-color-fg);
+}
+.sf-aub__contact {
+  font-family: var(--sf-font-body);
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+  color: var(--sf-color-muted);
+  border-top: 1px solid var(--sf-color-line);
+  padding-top: 14px;
+}
+@media (max-width: 820px) {
+  .sf-aub { grid-template-columns: 1fr; }
+}

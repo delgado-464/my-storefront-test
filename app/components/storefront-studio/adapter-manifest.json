@@ -1,0 +1,937 @@
+{
+	"version": 1,
+	"css": {
+		"path": "app/assets/css/storefront-studio-design.css",
+		"import": "import \"~/assets/css/storefront-studio-design.css\";"
+	},
+	"designJson": ".storefront-studio/design/design.json",
+	"usedTypes": [
+		"navigation/minimal-header",
+		"cart/editorial-cart",
+		"heroes/fullbleed-hero",
+		"editorial/manifesto",
+		"cards/portrait-spotlight",
+		"features/value-props",
+		"story/opening-line",
+		"newsletter/oversized-signup",
+		"footers/mega-footer",
+		"cards/quiet-grid",
+		"search/refined-search",
+		"product-hero/editorial-product-hero",
+		"product/product-summary",
+		"product/product-gallery",
+		"story/author-bio"
+	],
+	"components": [
+		{
+			"type": "navigation/minimal-header",
+			"category": "navigation",
+			"slug": "minimal-header",
+			"name": "Minimal Header",
+			"description": "Centered logo with three-link primary nav on the left and search/account/bag icons on the right. Links use an underline that animates from right-to-left on hover; bag icon carries a count badge.",
+			"kind": "chrome-header",
+			"userMade": false,
+			"forkOf": null,
+			"inputMappings": null,
+			"componentPath": "app/components/storefront-studio/navigation/minimal-header/component.vue",
+			"adapterPath": "app/components/storefront-studio/navigation/minimal-header/shopware-adapter.vue",
+			"cssPath": "app/components/storefront-studio/navigation/minimal-header/component.css",
+			"fields": [
+				{
+					"key": "links",
+					"type": "array<string>",
+					"description": "Primary nav labels (up to 3)."
+				},
+				{
+					"key": "brand",
+					"type": "string",
+					"description": "Wordmark."
+				},
+				{
+					"key": "est",
+					"type": "string",
+					"description": "Established year tag."
+				},
+				{
+					"key": "bagCount",
+					"type": "string",
+					"description": "Items in bag."
+				}
+			]
+		},
+		{
+			"type": "cart/editorial-cart",
+			"category": "cart",
+			"slug": "editorial-cart",
+			"name": "Editorial Cart",
+			"description": "Editorial cart with portrait product images, serif item titles, italic variants and an underline-style Remove action. Wide layout reveals a two-column summary; narrow layout collapses into a single column for the mini-cart drawer.",
+			"kind": "shopware-cart",
+			"userMade": false,
+			"forkOf": null,
+			"inputMappings": null,
+			"componentPath": "app/components/storefront-studio/cart/editorial-cart/component.vue",
+			"adapterPath": "app/components/storefront-studio/cart/editorial-cart/shopware-adapter.vue",
+			"cssPath": "app/components/storefront-studio/cart/editorial-cart/component.css",
+			"fields": [
+				{
+					"key": "eyebrow",
+					"type": "string",
+					"description": "Small eyebrow line above the title (e.g. \"Selected for you\")."
+				},
+				{
+					"key": "title",
+					"type": "string",
+					"description": "Cart heading."
+				},
+				{
+					"key": "emptyMessage",
+					"type": "string",
+					"description": "Message shown when cart is empty."
+				},
+				{
+					"key": "continueLabel",
+					"type": "string",
+					"description": "Empty-cart return link label."
+				},
+				{
+					"key": "subtotalLabel",
+					"type": "string",
+					"description": "Subtotal row label."
+				},
+				{
+					"key": "subtotal",
+					"type": "string",
+					"description": "Subtotal placeholder for the static preview."
+				},
+				{
+					"key": "taxNote",
+					"type": "string",
+					"description": "Taxes & shipping disclosure."
+				},
+				{
+					"key": "checkoutLabel",
+					"type": "string",
+					"description": "Primary checkout CTA."
+				},
+				{
+					"key": "goToCartLabel",
+					"type": "string",
+					"description": "Mini-cart secondary action — open the full cart page."
+				}
+			]
+		},
+		{
+			"type": "heroes/fullbleed-hero",
+			"category": "heroes",
+			"slug": "fullbleed-hero",
+			"name": "Fullbleed Hero",
+			"description": "Atmospheric magazine cover. Image fills the viewport; chapter rail at the top, coordinates at the corner, headline anchored bottom-left with italic emphasis line, animated scroll-cue at the side.",
+			"kind": "shopware-adapter",
+			"userMade": false,
+			"forkOf": null,
+			"inputMappings": null,
+			"componentPath": "app/components/storefront-studio/heroes/fullbleed-hero/component.vue",
+			"adapterPath": "app/components/storefront-studio/heroes/fullbleed-hero/shopware-adapter.vue",
+			"cssPath": "app/components/storefront-studio/heroes/fullbleed-hero/component.css",
+			"fields": [
+				{
+					"key": "image",
+					"type": "url",
+					"description": "Cover image."
+				},
+				{
+					"key": "chapter",
+					"type": "string",
+					"description": "Top-left rail label (e.g. 'Chapter 04')."
+				},
+				{
+					"key": "edition",
+					"type": "string",
+					"description": "Edition tag after the rail line."
+				},
+				{
+					"key": "coord",
+					"type": "string",
+					"description": "Top-right coordinate or location string."
+				},
+				{
+					"key": "eyebrow",
+					"type": "string",
+					"description": "Small label above the title."
+				},
+				{
+					"key": "titleA",
+					"type": "string",
+					"description": "First headline line."
+				},
+				{
+					"key": "titleB",
+					"type": "string",
+					"description": "Second headline line (rendered italic)."
+				},
+				{
+					"key": "cta.label",
+					"type": "string",
+					"description": "CTA label."
+				},
+				{
+					"key": "cta.href",
+					"type": "url",
+					"description": "CTA destination."
+				},
+				{
+					"key": "byline",
+					"type": "string",
+					"description": "Italic photo / location byline."
+				}
+			]
+		},
+		{
+			"type": "editorial/manifesto",
+			"category": "editorial",
+			"slug": "manifesto",
+			"name": "Manifesto",
+			"description": "Centered statement-of-intent — a spinning star inside a pulsing chip, a three-line title with italic middle, then three numbered columns with a rule that draws in on hover. Italic signoff at the bottom.",
+			"kind": "shopware-adapter",
+			"userMade": false,
+			"forkOf": null,
+			"inputMappings": null,
+			"componentPath": "app/components/storefront-studio/editorial/manifesto/component.vue",
+			"adapterPath": "app/components/storefront-studio/editorial/manifesto/shopware-adapter.vue",
+			"cssPath": "app/components/storefront-studio/editorial/manifesto/component.css",
+			"fields": [
+				{
+					"key": "rail",
+					"type": "string",
+					"description": "Eyebrow rail."
+				},
+				{
+					"key": "lineA",
+					"type": "string",
+					"description": "Title line 1."
+				},
+				{
+					"key": "lineB",
+					"type": "string",
+					"description": "Title line 2 (italic)."
+				},
+				{
+					"key": "lineC",
+					"type": "string",
+					"description": "Title line 3."
+				},
+				{
+					"key": "points",
+					"type": "array<point>",
+					"description": "Three principles."
+				},
+				{
+					"key": "points[].title",
+					"type": "string",
+					"description": "Principle headline."
+				},
+				{
+					"key": "points[].body",
+					"type": "string",
+					"description": "Principle body (~25 words)."
+				},
+				{
+					"key": "signoff",
+					"type": "string",
+					"description": "Italic signoff."
+				}
+			]
+		},
+		{
+			"type": "cards/portrait-spotlight",
+			"category": "cards",
+			"slug": "portrait-spotlight",
+			"name": "Portrait Spotlight",
+			"description": "Magazine-style product grid. Tall 3:4 portraits, large heading-font product name, manufacturer rail, prominent price with CTA. Three columns on desktop, one on mobile — built to feature six to nine pieces, not a long catalog.",
+			"kind": "shopware-product-list",
+			"userMade": false,
+			"forkOf": null,
+			"inputMappings": null,
+			"componentPath": "app/components/storefront-studio/cards/portrait-spotlight/component.vue",
+			"adapterPath": "app/components/storefront-studio/cards/portrait-spotlight/shopware-adapter.vue",
+			"cssPath": "app/components/storefront-studio/cards/portrait-spotlight/component.css",
+			"fields": [
+				{
+					"key": "rail",
+					"type": "string",
+					"description": "Eyebrow rail."
+				},
+				{
+					"key": "title",
+					"type": "string",
+					"description": "Section title."
+				},
+				{
+					"key": "intro",
+					"type": "string",
+					"description": "Short paragraph under the title."
+				},
+				{
+					"key": "items",
+					"type": "array<item>",
+					"description": "Featured products (recommended 3–9)."
+				},
+				{
+					"key": "items[].href",
+					"type": "url",
+					"description": "Product link."
+				},
+				{
+					"key": "items[].image",
+					"type": "url",
+					"description": "Tall 3:4 product image."
+				},
+				{
+					"key": "items[].eyebrow",
+					"type": "string",
+					"description": "Small label above the name (e.g. manufacturer or collection)."
+				},
+				{
+					"key": "items[].name",
+					"type": "string",
+					"description": "Product name."
+				},
+				{
+					"key": "items[].price",
+					"type": "string",
+					"description": "Formatted price."
+				},
+				{
+					"key": "items[].cta",
+					"type": "string",
+					"description": "CTA label."
+				}
+			]
+		},
+		{
+			"type": "features/value-props",
+			"category": "features",
+			"slug": "value-props",
+			"name": "Value Props",
+			"description": "Image-and-list value section — portrait left with pulsing stamp, four bordered list items with tick chips that flip to accent on hover, and a hero metric card beneath.",
+			"kind": "shopware-adapter",
+			"userMade": false,
+			"forkOf": null,
+			"inputMappings": null,
+			"componentPath": "app/components/storefront-studio/features/value-props/component.vue",
+			"adapterPath": "app/components/storefront-studio/features/value-props/shopware-adapter.vue",
+			"cssPath": "app/components/storefront-studio/features/value-props/component.css",
+			"fields": [
+				{
+					"key": "image",
+					"type": "url",
+					"description": "Studio image."
+				},
+				{
+					"key": "stamp",
+					"type": "string",
+					"description": "Image stamp text."
+				},
+				{
+					"key": "rail",
+					"type": "string",
+					"description": "Eyebrow."
+				},
+				{
+					"key": "titleA",
+					"type": "string",
+					"description": "Title line 1."
+				},
+				{
+					"key": "titleB",
+					"type": "string",
+					"description": "Title line 2 (italic)."
+				},
+				{
+					"key": "props",
+					"type": "array<prop>",
+					"description": "Four props."
+				},
+				{
+					"key": "props[].title",
+					"type": "string",
+					"description": "Prop heading."
+				},
+				{
+					"key": "props[].body",
+					"type": "string",
+					"description": "Prop body."
+				},
+				{
+					"key": "metric.number",
+					"type": "string",
+					"description": "Metric figure."
+				},
+				{
+					"key": "metric.label",
+					"type": "string",
+					"description": "Metric label."
+				},
+				{
+					"key": "metric.sub",
+					"type": "string",
+					"description": "Italic supporting line."
+				}
+			]
+		},
+		{
+			"type": "story/opening-line",
+			"category": "story",
+			"slug": "opening-line",
+			"name": "Opening Line",
+			"description": "The first sentence of a story rendered word-by-word at huge type, with two or three words italicised in the accent colour. A cinematic title card; pair with a long-form essay below.",
+			"kind": "shopware-adapter",
+			"userMade": false,
+			"forkOf": null,
+			"inputMappings": null,
+			"componentPath": "app/components/storefront-studio/story/opening-line/component.vue",
+			"adapterPath": "app/components/storefront-studio/story/opening-line/shopware-adapter.vue",
+			"cssPath": "app/components/storefront-studio/story/opening-line/component.css",
+			"fields": [
+				{
+					"key": "rail",
+					"type": "string",
+					"description": "Top rail."
+				},
+				{
+					"key": "wordA",
+					"type": "string",
+					"description": "Word 1."
+				},
+				{
+					"key": "wordB",
+					"type": "string",
+					"description": "Word 2 (italic accent)."
+				},
+				{
+					"key": "wordC",
+					"type": "string",
+					"description": "Word 3."
+				},
+				{
+					"key": "wordD",
+					"type": "string",
+					"description": "Word 4 (italic accent)."
+				},
+				{
+					"key": "wordE",
+					"type": "string",
+					"description": "Word 5."
+				},
+				{
+					"key": "wordF",
+					"type": "string",
+					"description": "Word 6."
+				},
+				{
+					"key": "wordG",
+					"type": "string",
+					"description": "Word 7."
+				},
+				{
+					"key": "wordH",
+					"type": "string",
+					"description": "Word 8 (italic accent)."
+				},
+				{
+					"key": "wordI",
+					"type": "string",
+					"description": "Word 9."
+				},
+				{
+					"key": "wordJ",
+					"type": "string",
+					"description": "Word 10."
+				},
+				{
+					"key": "footer",
+					"type": "string",
+					"description": "Italic footnote attribution."
+				}
+			]
+		},
+		{
+			"type": "newsletter/oversized-signup",
+			"category": "newsletter",
+			"slug": "oversized-signup",
+			"name": "Oversized Signup",
+			"description": "Two-column signup with an enormous italic ‘subscribe’ word on the left and a clean form panel on the right.",
+			"kind": "shopware-adapter",
+			"userMade": false,
+			"forkOf": null,
+			"inputMappings": null,
+			"componentPath": "app/components/storefront-studio/newsletter/oversized-signup/component.vue",
+			"adapterPath": "app/components/storefront-studio/newsletter/oversized-signup/shopware-adapter.vue",
+			"cssPath": "app/components/storefront-studio/newsletter/oversized-signup/component.css",
+			"fields": [
+				{
+					"key": "word",
+					"type": "string",
+					"description": "Massive italic word."
+				},
+				{
+					"key": "kicker",
+					"type": "string",
+					"description": "Right kicker."
+				},
+				{
+					"key": "title",
+					"type": "string",
+					"description": "Right title."
+				},
+				{
+					"key": "body",
+					"type": "string",
+					"description": "Right body."
+				},
+				{
+					"key": "placeholder",
+					"type": "string",
+					"description": "Email placeholder."
+				},
+				{
+					"key": "submit",
+					"type": "string",
+					"description": "Submit label."
+				},
+				{
+					"key": "perks[0]",
+					"type": "string",
+					"description": "Perk 1."
+				},
+				{
+					"key": "perks[1]",
+					"type": "string",
+					"description": "Perk 2."
+				},
+				{
+					"key": "perks[2]",
+					"type": "string",
+					"description": "Perk 3."
+				}
+			]
+		},
+		{
+			"type": "footers/mega-footer",
+			"category": "footers",
+			"slug": "mega-footer",
+			"name": "Mega Footer",
+			"description": "Five-column dark footer — brand + contact, three link columns with row-indent arrows, and a newsletter signup. Oversized hollow brand mark beneath, base row with legal links.",
+			"kind": "shopware-adapter",
+			"userMade": false,
+			"forkOf": null,
+			"inputMappings": null,
+			"componentPath": "app/components/storefront-studio/footers/mega-footer/component.vue",
+			"adapterPath": "app/components/storefront-studio/footers/mega-footer/shopware-adapter.vue",
+			"cssPath": "app/components/storefront-studio/footers/mega-footer/component.css",
+			"fields": [
+				{
+					"key": "brand",
+					"type": "string",
+					"description": "Wordmark."
+				},
+				{
+					"key": "brandLine",
+					"type": "string",
+					"description": "Brand description paragraph."
+				},
+				{
+					"key": "email",
+					"type": "string",
+					"description": "Studio email."
+				},
+				{
+					"key": "address",
+					"type": "string",
+					"description": "Studio address."
+				},
+				{
+					"key": "cols",
+					"type": "array<col>",
+					"description": "Three link columns."
+				},
+				{
+					"key": "cols[].label",
+					"type": "string",
+					"description": "Column heading."
+				},
+				{
+					"key": "cols[].items",
+					"type": "array<string>",
+					"description": "Up to 5 links."
+				},
+				{
+					"key": "subHeading",
+					"type": "string",
+					"description": "Newsletter heading."
+				},
+				{
+					"key": "subBody",
+					"type": "string",
+					"description": "Newsletter copy."
+				},
+				{
+					"key": "subPlaceholder",
+					"type": "string",
+					"description": "Email placeholder."
+				},
+				{
+					"key": "subFine",
+					"type": "string",
+					"description": "Italic fine print."
+				},
+				{
+					"key": "bigWord",
+					"type": "string",
+					"description": "Oversized hollow wordmark."
+				},
+				{
+					"key": "copyright",
+					"type": "string",
+					"description": "Copyright line."
+				},
+				{
+					"key": "legal",
+					"type": "array<string>",
+					"description": "Four legal links."
+				}
+			]
+		},
+		{
+			"type": "cards/quiet-grid",
+			"category": "cards",
+			"slug": "quiet-grid",
+			"name": "Quiet Grid",
+			"description": "Minimal product grid for editorial brands. Square images, sans-serif name, single price line. No chips, no badges, no CTAs — the photography carries the page.",
+			"kind": "shopware-product-list",
+			"userMade": false,
+			"forkOf": null,
+			"inputMappings": null,
+			"componentPath": "app/components/storefront-studio/cards/quiet-grid/component.vue",
+			"adapterPath": "app/components/storefront-studio/cards/quiet-grid/shopware-adapter.vue",
+			"cssPath": "app/components/storefront-studio/cards/quiet-grid/component.css",
+			"fields": [
+				{
+					"key": "rail",
+					"type": "string",
+					"description": "Eyebrow rail above the title."
+				},
+				{
+					"key": "title",
+					"type": "string",
+					"description": "Section title."
+				},
+				{
+					"key": "items",
+					"type": "array<item>",
+					"description": "Products."
+				},
+				{
+					"key": "items[].href",
+					"type": "url",
+					"description": "Product link."
+				},
+				{
+					"key": "items[].image",
+					"type": "url",
+					"description": "Square product image."
+				},
+				{
+					"key": "items[].name",
+					"type": "string",
+					"description": "Product name."
+				},
+				{
+					"key": "items[].price",
+					"type": "string",
+					"description": "Formatted price."
+				}
+			]
+		},
+		{
+			"type": "search/refined-search",
+			"category": "search",
+			"slug": "refined-search",
+			"name": "Refined Search",
+			"description": "A focused search page control with editorial heading, helper text, a large query input, and a submit button. Use on product search routes before the result grid.",
+			"kind": "shopware-search-form",
+			"userMade": false,
+			"forkOf": null,
+			"inputMappings": null,
+			"componentPath": "app/components/storefront-studio/search/refined-search/component.vue",
+			"adapterPath": "app/components/storefront-studio/search/refined-search/shopware-adapter.vue",
+			"cssPath": "app/components/storefront-studio/search/refined-search/component.css",
+			"fields": [
+				{
+					"key": "eyebrow",
+					"type": "string",
+					"description": "Small top label."
+				},
+				{
+					"key": "title",
+					"type": "string",
+					"description": "Search page heading."
+				},
+				{
+					"key": "helper",
+					"type": "string",
+					"description": "Short guidance below the heading."
+				},
+				{
+					"key": "placeholder",
+					"type": "string",
+					"description": "Input placeholder text."
+				},
+				{
+					"key": "buttonLabel",
+					"type": "string",
+					"description": "Submit button label."
+				}
+			]
+		},
+		{
+			"type": "product-hero/editorial-product-hero",
+			"category": "product-hero",
+			"slug": "editorial-product-hero",
+			"name": "Editorial Product Hero",
+			"description": "Magazine-inspired product hero: an oversized serif headline anchors the page while a tall portrait image sits beside it, framed by metadata pulled into a vertical sidebar. For fashion and lifestyle catalogs.",
+			"kind": "shopware-product-hero",
+			"userMade": false,
+			"forkOf": null,
+			"inputMappings": null,
+			"componentPath": "app/components/storefront-studio/product-hero/editorial-product-hero/component.vue",
+			"adapterPath": "app/components/storefront-studio/product-hero/editorial-product-hero/shopware-adapter.vue",
+			"cssPath": "app/components/storefront-studio/product-hero/editorial-product-hero/component.css",
+			"fields": [
+				{
+					"key": "eyebrow",
+					"type": "string",
+					"description": "Small contextual label above the live product name."
+				},
+				{
+					"key": "variantLabel",
+					"type": "string",
+					"description": "Label shown above variant selectors."
+				},
+				{
+					"key": "quantityLabel",
+					"type": "string",
+					"description": "Label shown above the quantity stepper."
+				},
+				{
+					"key": "addToCartLabel",
+					"type": "string",
+					"description": "Primary add-to-cart button label."
+				},
+				{
+					"key": "soldOutLabel",
+					"type": "string",
+					"description": "Disabled add-to-cart label when unavailable."
+				},
+				{
+					"key": "shippingNote",
+					"type": "string",
+					"description": "Short shipping or fulfilment note."
+				},
+				{
+					"key": "careNote",
+					"type": "string",
+					"description": "Short care, material, or service note."
+				}
+			]
+		},
+		{
+			"type": "product/product-summary",
+			"category": "product",
+			"slug": "product-summary",
+			"name": "Product Summary",
+			"description": "Full PDP summary block — serif title, italic sub, large price with edition note, masked SVG star bar, three context chips with mono-line icons, two-column description and a spec list.",
+			"kind": "shopware-product-detail",
+			"userMade": false,
+			"forkOf": null,
+			"inputMappings": null,
+			"componentPath": "app/components/storefront-studio/product/product-summary/component.vue",
+			"adapterPath": "app/components/storefront-studio/product/product-summary/shopware-adapter.vue",
+			"cssPath": "app/components/storefront-studio/product/product-summary/component.css",
+			"fields": [
+				{
+					"key": "title",
+					"type": "string",
+					"description": "Product title."
+				},
+				{
+					"key": "sub",
+					"type": "string",
+					"description": "Italic subtitle."
+				},
+				{
+					"key": "price",
+					"type": "string",
+					"description": "Price (e.g. €620)."
+				},
+				{
+					"key": "priceNote",
+					"type": "string",
+					"description": "Small note under the price."
+				},
+				{
+					"key": "rating",
+					"type": "string",
+					"description": "Rating number."
+				},
+				{
+					"key": "ratingCount",
+					"type": "string",
+					"description": "Reviews count (e.g. '(38)')."
+				},
+				{
+					"key": "chips",
+					"type": "array<string>",
+					"description": "Three context chips."
+				},
+				{
+					"key": "description",
+					"type": "string",
+					"description": "Body description (one paragraph)."
+				},
+				{
+					"key": "notes.composition",
+					"type": "string",
+					"description": "Composition row."
+				},
+				{
+					"key": "notes.fit",
+					"type": "string",
+					"description": "Fit row."
+				},
+				{
+					"key": "notes.care",
+					"type": "string",
+					"description": "Care row."
+				}
+			]
+		},
+		{
+			"type": "product/product-gallery",
+			"category": "product",
+			"slug": "product-gallery",
+			"name": "Product Gallery",
+			"description": "PDP gallery — left thumbnail rail (with a ghost '+N looks' tile), main stage with caption pill, fade-in zoom badge and chevrons on hover, and a detail panel on the right.",
+			"kind": "shopware-adapter",
+			"userMade": false,
+			"forkOf": null,
+			"inputMappings": null,
+			"componentPath": "app/components/storefront-studio/product/product-gallery/component.vue",
+			"adapterPath": "app/components/storefront-studio/product/product-gallery/shopware-adapter.vue",
+			"cssPath": "app/components/storefront-studio/product/product-gallery/component.css",
+			"fields": [
+				{
+					"key": "thumbs",
+					"type": "array<url>",
+					"description": "Four thumbnail URLs."
+				},
+				{
+					"key": "moreLabel",
+					"type": "string",
+					"description": "Ghost tile label (e.g. '+12 looks')."
+				},
+				{
+					"key": "hero",
+					"type": "url",
+					"description": "Main stage image."
+				},
+				{
+					"key": "captionNo",
+					"type": "string",
+					"description": "Caption pagination string."
+				},
+				{
+					"key": "captionName",
+					"type": "string",
+					"description": "Italic caption (view description)."
+				},
+				{
+					"key": "side",
+					"type": "url",
+					"description": "Right-side detail image."
+				},
+				{
+					"key": "sideCap",
+					"type": "string",
+					"description": "Italic caption for the side image."
+				}
+			]
+		},
+		{
+			"type": "story/author-bio",
+			"category": "story",
+			"slug": "author-bio",
+			"name": "Author Bio",
+			"description": "A two-column author page — vertical portrait with italic caption on the left; a name, a one-line role, a paragraph of biography, three labelled facts, and a contact line on the right.",
+			"kind": "shopware-adapter",
+			"userMade": false,
+			"forkOf": null,
+			"inputMappings": null,
+			"componentPath": "app/components/storefront-studio/story/author-bio/component.vue",
+			"adapterPath": "app/components/storefront-studio/story/author-bio/shopware-adapter.vue",
+			"cssPath": "app/components/storefront-studio/story/author-bio/component.css",
+			"fields": [
+				{
+					"key": "portrait",
+					"type": "url",
+					"description": "Author portrait (3:4)."
+				},
+				{
+					"key": "caption",
+					"type": "string",
+					"description": "Italic portrait caption."
+				},
+				{
+					"key": "rail",
+					"type": "string",
+					"description": "Section rail."
+				},
+				{
+					"key": "name",
+					"type": "string",
+					"description": "Author name."
+				},
+				{
+					"key": "role",
+					"type": "string",
+					"description": "One-line role."
+				},
+				{
+					"key": "bio",
+					"type": "string",
+					"description": "Biography paragraph."
+				},
+				{
+					"key": "lives",
+					"type": "string",
+					"description": "Lives-in value."
+				},
+				{
+					"key": "trained",
+					"type": "string",
+					"description": "Trained-at value."
+				},
+				{
+					"key": "current",
+					"type": "string",
+					"description": "Currently value."
+				},
+				{
+					"key": "contact",
+					"type": "string",
+					"description": "Contact line."
+				}
+			]
+		}
+	]
+}

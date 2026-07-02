@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import "~/assets/css/storefront-studio-design.css";
 import { getPrefix } from "#imports";
 import type { Schemas } from "#shopware";
 

@@ -1,0 +1,52 @@
+{
+	"name": "Mega Footer",
+	"description": "Five-column dark footer — brand + contact, three link columns with row-indent arrows, and a newsletter signup. Oversized hollow brand mark beneath, base row with legal links.",
+	"fields": [
+		{ "key": "brand", "type": "string", "description": "Wordmark." },
+		{
+			"key": "brandLine",
+			"type": "string",
+			"description": "Brand description paragraph."
+		},
+		{ "key": "email", "type": "string", "description": "Studio email." },
+		{ "key": "address", "type": "string", "description": "Studio address." },
+		{
+			"key": "cols",
+			"type": "array<col>",
+			"description": "Three link columns."
+		},
+		{
+			"key": "cols[].label",
+			"type": "string",
+			"description": "Column heading."
+		},
+		{
+			"key": "cols[].items",
+			"type": "array<string>",
+			"description": "Up to 5 links."
+		},
+		{
+			"key": "subHeading",
+			"type": "string",
+			"description": "Newsletter heading."
+		},
+		{ "key": "subBody", "type": "string", "description": "Newsletter copy." },
+		{
+			"key": "subPlaceholder",
+			"type": "string",
+			"description": "Email placeholder."
+		},
+		{ "key": "subFine", "type": "string", "description": "Italic fine print." },
+		{
+			"key": "bigWord",
+			"type": "string",
+			"description": "Oversized hollow wordmark."
+		},
+		{ "key": "copyright", "type": "string", "description": "Copyright line." },
+		{
+			"key": "legal",
+			"type": "array<string>",
+			"description": "Four legal links."
+		}
+	]
+}

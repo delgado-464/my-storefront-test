@@ -1,0 +1,58 @@
+.sf-ol {
+  background: var(--sf-color-bg);
+  color: var(--sf-color-fg);
+  padding: clamp(64px, 10vw, 160px) var(--sf-gutter-x);
+  display: flex; flex-direction: column;
+  gap: clamp(20px, 3vw, 36px);
+  max-width: var(--sf-w-wide);
+  margin: 0 auto;
+}
+.sf-ol__rail {
+  font-family: var(--sf-font-body);
+  font-size: 0.78rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--sf-color-muted);
+}
+.sf-ol__line {
+  margin: 0;
+  font-family: var(--sf-font-heading);
+  font-weight: var(--sf-heading-weight);
+  font-size: clamp(2.2rem, 7.5vw, 6.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  display: flex; flex-wrap: wrap;
+  gap: 0 0.32em;
+  max-width: 22ch;
+}
+.sf-ol__word {
+  display: inline-block;
+  animation: sf-ol-fade 700ms var(--sf-ease-soft) both;
+}
+.sf-ol__word--em {
+  font-style: italic;
+  color: var(--sf-color-accent);
+}
+.sf-ol__word:nth-child(1)  { animation-delay: 60ms; }
+.sf-ol__word:nth-child(2)  { animation-delay: 120ms; }
+.sf-ol__word:nth-child(3)  { animation-delay: 180ms; }
+.sf-ol__word:nth-child(4)  { animation-delay: 240ms; }
+.sf-ol__word:nth-child(5)  { animation-delay: 300ms; }
+.sf-ol__word:nth-child(6)  { animation-delay: 360ms; }
+.sf-ol__word:nth-child(7)  { animation-delay: 420ms; }
+.sf-ol__word:nth-child(8)  { animation-delay: 480ms; }
+.sf-ol__word:nth-child(9)  { animation-delay: 540ms; }
+.sf-ol__word:nth-child(10) { animation-delay: 600ms; }
+@keyframes sf-ol-fade {
+  from { opacity: 0; transform: translateY(0.4em); }
+  to   { opacity: 1; transform: none; }
+}
+.sf-ol__foot {
+  font-family: var(--sf-font-heading);
+  font-style: italic;
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+  color: var(--sf-color-muted);
+  border-top: 1px solid var(--sf-color-line);
+  padding-top: clamp(16px, 2vw, 24px);
+  max-width: 52ch;
+}

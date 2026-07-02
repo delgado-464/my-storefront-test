@@ -1,157 +1,72 @@
 <script setup lang="ts">
-import { useTemplateRef } from "vue";
-import type { operations } from "#shopware";
+import CardsQuietGridAdapter from "~/components/storefront-studio/cards/quiet-grid/shopware-adapter.vue";
+import SearchRefinedSearchAdapter from "~/components/storefront-studio/search/refined-search/shopware-adapter.vue";
 
 const route = useRoute();
-const router = useRouter();
-const initLoading = ref(true);
-
+const searchTerm = computed(() =>
+	typeof route.query.search === "string" ? route.query.search : "",
+);
 const {
-	changeCurrentPage,
-	getCurrentPage,
 	getElements: products,
-	getTotalPagesCount,
+	search: searchProducts,
 	loading,
-	search,
 } = useProductSearchListing();
 
-const { t } = useI18n();
-const productListElement = useTemplateRef("productListElement");
-const defaultLimit = 15;
-const defaultPage = 1;
-
-const limit = ref(route.query.limit ? Number(route.query.limit) : defaultLimit);
-
-const changePage = async (page: number) => {
-	await router.push({
-		query: {
-			...route.query,
-			p: page,
-			limit: limit.value,
-		},
+async function loadProducts() {
+	await searchProducts({
+		search: searchTerm.value,
+		limit: 24,
+		order:
+			typeof route.query.order === "string" ? route.query.order : "name-asc",
+	}).catch((error) => {
+		console.warn("[Shopware Experience Studio] Product search failed", error);
 	});
-	await changeCurrentPage(
-		page,
-		route.query as unknown as operations["searchPage post /search"]["body"],
-	);
-	productListElement.value?.scrollIntoView({ behavior: "smooth" });
-};
-const changeLimit = async (newLimit: number) => {
-	await router.push({
-		query: {
-			...route.query,
-			limit: newLimit,
-			p: defaultPage,
-		},
-	});
-	await changeCurrentPage(
-		defaultPage,
-		route.query as unknown as operations["searchPage post /search"]["body"],
-	);
-	productListElement.value?.scrollIntoView({ behavior: "smooth" });
-};
+}
 
-const isLoading = computed(() => initLoading.value || loading.value);
+await loadProducts();
 
-onBeforeMount(async () => {
-	initLoading.value = true;
-	await search({
-		search: route.query.search as string,
-		limit: limit.value,
-		order: route.query.order ? (route.query.order as string) : "name-asc",
-		aggregations: [
-			{
-				name: "manufacturer_ids_counter",
-				type: "terms",
-				field: "manufacturerId",
-				aggregation: {
-					name: "parent_childs",
-					type: "terms",
-					field: "parentId",
-				},
-			},
-			{
-				name: "option_ids_counter",
-				type: "terms",
-				field: "options.id",
-				aggregation: {
-					name: "parent_childs",
-					type: "terms",
-					field: "parentId",
-				},
-			},
-			{
-				name: "property_ids_counter",
-				type: "terms",
-				field: "propertyIds",
-				aggregation: {
-					name: "parent_childs",
-					type: "terms",
-					field: "parentId",
-				},
-			},
-		],
-	});
-	initLoading.value = false;
-});
+watch(
+	() => [route.query.search, route.query.order],
+	() => {
+		void loadProducts();
+	},
+);
+
+const componentFields0 = {
+	eyebrow: "Search",
+	title: "Find Your Piece",
+	helper: "Search by name, material or collection",
+	placeholder: "Enter keywords…",
+	buttonLabel: "Search",
+} satisfies Record<string, unknown>;
+const componentFields1 = {
+	rail: "Results",
+	title: "Your Selections",
+} satisfies Record<string, unknown>;
+const componentData1 = {
+	kind: "products",
+	limit: 12,
+} satisfies Record<string, unknown>;
 </script>
 
 <template>
-  <div class="mb-8 mx-4 md:mx-auto" data-testid="search-results-container">
-    <h1 v-if="!isLoading" class="mb-8 mt-8 lg:mt-0 text-3xl text-center">
-      <span v-if="products?.length"
-        >{{ $t("search.resultsHeader") }} "<strong>{{
-          route.query.search
-        }}</strong
-        >"</span
-      >
-      <span v-else>{{ $t("search.noResults") }}</span>
-    </h1>
+  <div class="storefront-studio-route storefront-studio-route--search">
+    <div data-storefront-builder-component="true" data-route-id="search" data-component-index="0" data-component-type="search/refined-search" data-kind="shopware-search-form">
+      <SearchRefinedSearchAdapter v-bind="componentFields0" />
+    </div>
 
-    <div class="my-4 max-w-screen-2xl w-full mx-auto">
-      <div
-        v-if="!isLoading && products.length < 1"
-        class="text-center text-xl py-16 text-surface-on-surface-variant"
-      ></div>
-      <div
-        v-if="!isLoading"
-        ref="productListElement"
-        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 auto-rows-fr gap-x-4 sm:gap-x-6 lg:gap-x-8 gap-y-8 sm:gap-y-12 lg:gap-y-16"
-      >
-        <SwProductCard
-          v-for="product in products"
-          :key="product.id"
-          :product="product"
-          :is-product-listing="isLoading"
-          class="w-full"
-        />
-      </div>
-      <div
-        v-if="isLoading"
-        data-testid="loading"
-        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 auto-rows-fr gap-x-4 sm:gap-x-6 lg:gap-x-8 gap-y-8 sm:gap-y-12 lg:gap-y-16"
-      >
-        <ProductCardSkeleton
-          v-for="index in limit"
-          :key="index"
-          class="w-full"
-        />
-      </div>
-      <SwProductListingPagination
-        v-if="!isLoading"
-        v-model:limit="limit"
-        :total="getTotalPagesCount"
-        :current="Number(getCurrentPage)"
-        :translations="{
-          listing: {
-            perPage: t('search.listing.perPage'),
-            product: t('search.listing.product'),
-            products: t('search.listing.products'),
-          },
-        }"
-        @change-page="changePage"
-        @change-limit="changeLimit"
-      />
+
+    <div v-if="loading" class="container mx-auto px-6 py-10 text-center text-sm uppercase tracking-[0.18em] text-gray-500">
+      Loading
+    </div>
+    <div v-else-if="products.length">
+    <div data-storefront-builder-component="true" data-route-id="search" data-component-index="1" data-component-type="cards/quiet-grid" data-kind="shopware-product-list">
+      <CardsQuietGridAdapter v-bind="componentFields1" :products="products" :limit="products.length" :data-source="componentData1" />
+    </div>
+
+    </div>
+    <div v-else class="container mx-auto px-6 py-16 text-center text-gray-500">
+      No products found.
     </div>
   </div>
 </template>
