@@ -1,0 +1,93 @@
+{
+	"home": "Startseite",
+	"close": "Schließen",
+	"breadcrumbs": {
+		"search": "Suche"
+	},
+	"layout": {
+		"home": {
+			"eyebrow": "Kuratiierte Essentials",
+			"title": "Eine stärkere Storefront-Basis für Marken, die schon auf dem ersten Bildschirm verkaufen müssen.",
+			"description": "Diese Startseite verbindet eine hochwertige redaktionelle Gestaltung mit Live-Katalogdaten aus Shopware, damit Kategorien und Produkte direkt über die Store API verkaufsstark bleiben.",
+			"primaryCta": "Highlights ansehen",
+			"secondaryCta": "Katalog durchsuchen",
+			"imageFallback": "Für einen schnellen Start gedacht und bereit, später zu einer eigenständigeren Storefront auszubauen.",
+			"productsLabel": "Geladene Produkte",
+			"categoriesLabel": "Ausgewählte Kategorien",
+			"productsTitle": "Ausgewählte Produktkollektion",
+			"categoriesEmpty": "Kategorien erscheinen hier, sobald Navigationsdaten verfügbar sind.",
+			"productsEmpty": "Produkte erscheinen hier, sobald der Katalog-Feed verfügbar ist.",
+			"highlights": {
+				"curated": "Merchandising-orientierte Bereiche, die direkt auf Katalogdaten aufbauen.",
+				"shipping": "Ein stabiles Grundgerüst für Kategorien, Produktdetailseiten und Suchpfade.",
+				"support": "Wiederverwendbare Layout-Bausteine, die mit den Best Practices der Shopware-Composables übereinstimmen."
+			}
+		},
+		"catalog": {
+			"collectionLabel": "Kollektion",
+			"productsLabel": "Produkte",
+			"gridHeading": "Verfügbare Produkte",
+			"sortBy": "Sortieren nach",
+			"emptyTitle": "Für diese Ansicht sind noch keine Produkte verfügbar.",
+			"emptyDescription": "Versuchen Sie eine andere Kategorie oder durchsuchen Sie den gesamten Katalog.",
+			"browseAll": "Alle Produkte ansehen",
+			"imageFallback": "Bild folgt in Kürze"
+		},
+		"landing": {
+			"exploreCatalog": "Katalog entdecken",
+			"editorialLabel": "Kuratiierte Landingpage",
+			"editorialFallback": "Diese Seite wird direkt aus Store-API-Daten gerendert.",
+			"featuredCategoriesLabel": "Nach Kollektion einkaufen",
+			"featuredCategoriesTitle": "Ausgewählte Kategorien",
+			"startShopping": "Jetzt einkaufen",
+			"browseCategory": "Kategorie ansehen"
+		},
+		"sideMenu": {
+			"close": "Menü schließen"
+		},
+		"header": {
+			"myAccount": "Mein Konto",
+			"cart": "Warenkorb"
+		},
+		"footer": {
+			"editorialLabel": "Storefront-Basis",
+			"editorialTitle": "Ein ruhigeres Standard-Layout für katalogstarke Storefronts.",
+			"editorialDescription": "Nutzen Sie diese Vorlage als solide Store-API-Basis: hero-orientiert auf der Startseite, produktgeführt im Katalog und konsistent in jedem Kaufprozess.",
+			"highlights": {
+				"curated": {
+					"title": "Kuratiert",
+					"description": "Hero-, Kategorie- und Produktbereiche sind für echtes Merchandising mit Katalogdaten gestaltet."
+				},
+				"delivery": {
+					"title": "Zuverlässig",
+					"description": "Produkt- und Kategorierouten behalten ihre eigenen Shopware-Datengrenzen für stabileres Rendering."
+				},
+				"support": {
+					"title": "Wiederverwendbar",
+					"description": "Gemeinsame Karten, Navigation und Footer-Bausteine schaffen einen konsistenten Startpunkt."
+				}
+			},
+			"closingNote": "Für einen besseren Erststart gebaut und bereit für markenspezifische Verfeinerung.",
+			"newsletter": {
+				"title": "Abonnieren",
+				"description": "Erhalten Sie die neuesten Updates zu Angeboten und Community-Updates.",
+				"placeholder": "E-Mail-Adresse eingeben",
+				"button": "Absenden",
+				"privacyPolicy": "Durch das Absenden stimmen Sie automatisch unserer Datenschutzrichtlinie zu.",
+				"messages": {
+					"subscribed": "Vielen Dank! Wir haben Ihren Newsletter abonniert."
+				}
+			}
+		},
+		"ariaLabels": {
+			"mainNavigation": "Hauptnavigation",
+			"accountNavigation": "Kontonavigation",
+			"mainContent": "Hauptinhalt",
+			"checkout": "Kasse",
+			"pagination": "Seitennummerierung",
+			"breadcrumb": "Breadcrumb",
+			"sidebar": "Seitenleiste",
+			"closeNotification": "Benachrichtigung schließen"
+		}
+	}
+}

@@ -1,0 +1,93 @@
+{
+	"home": "Home",
+	"close": "Close",
+	"breadcrumbs": {
+		"search": "Search"
+	},
+	"layout": {
+		"home": {
+			"eyebrow": "Curated essentials",
+			"title": "A stronger storefront baseline for brands that need to sell from the first screen.",
+			"description": "This homepage combines premium editorial framing with live Shopware catalog data, so categories and products stay merchandisable straight from the Store API.",
+			"primaryCta": "Shop featured",
+			"secondaryCta": "Browse catalog",
+			"imageFallback": "Built to launch quickly, then evolve into a more distinctive storefront.",
+			"productsLabel": "Products loaded",
+			"categoriesLabel": "Featured categories",
+			"productsTitle": "Featured product selection",
+			"categoriesEmpty": "Categories will appear here once navigation data is available.",
+			"productsEmpty": "Products will appear here once the catalog feed is available.",
+			"highlights": {
+				"curated": "Merchandising-first sections designed to work straight from catalog data.",
+				"shipping": "A stable default shell for categories, product detail pages, and search journeys.",
+				"support": "Reusable layout primitives that stay aligned with Shopware composable best practices."
+			}
+		},
+		"catalog": {
+			"collectionLabel": "Collection",
+			"productsLabel": "products",
+			"gridHeading": "Available products",
+			"sortBy": "Sort by",
+			"emptyTitle": "No products match this view yet.",
+			"emptyDescription": "Try another category or browse the full catalog.",
+			"browseAll": "Browse all products",
+			"imageFallback": "Image coming soon"
+		},
+		"landing": {
+			"exploreCatalog": "Explore the catalog",
+			"editorialLabel": "Curated landing page",
+			"editorialFallback": "This page is rendered directly from Store API data.",
+			"featuredCategoriesLabel": "Shop by collection",
+			"featuredCategoriesTitle": "Featured categories",
+			"startShopping": "Start shopping",
+			"browseCategory": "Browse this category"
+		},
+		"sideMenu": {
+			"close": "Close menu"
+		},
+		"header": {
+			"myAccount": "My Account",
+			"cart": "Cart"
+		},
+		"footer": {
+			"editorialLabel": "Storefront foundation",
+			"editorialTitle": "A calmer default shell for catalog-heavy storefronts.",
+			"editorialDescription": "Use this template as a solid Store-API-first baseline: hero-first on the homepage, product-led in the catalog, and consistent in every purchase flow.",
+			"highlights": {
+				"curated": {
+					"title": "Curated",
+					"description": "Hero, category, and product sections are designed to merchandise real catalog data."
+				},
+				"delivery": {
+					"title": "Reliable",
+					"description": "Product and category routes keep their own Shopware data boundaries for safer rendering."
+				},
+				"support": {
+					"title": "Reusable",
+					"description": "Shared cards, navigation, and footer blocks create a coherent starting point."
+				}
+			},
+			"closingNote": "Built for a better first launch, then ready for brand-specific refinement.",
+			"newsletter": {
+				"title": "Subscribe",
+				"description": "Receive the latest updates about offers and community updates.",
+				"placeholder": "Enter Email Address",
+				"button": "Submit",
+				"privacyPolicy": "By submitting you automatically agree to our privacy policy.",
+				"messages": {
+					"subscribed": "Thank you! We have signed up your address."
+				}
+			}
+		},
+		"ariaLabels": {
+			"mainNavigation": "Main navigation",
+			"accountNavigation": "Account navigation",
+			"mainContent": "Main content",
+			"checkout": "Checkout",
+			"pagination": "Pagination",
+			"breadcrumb": "Breadcrumb",
+			"sidebar": "Sidebar",
+			"closeNotification": "Close notification"
+		}
+	}
+}

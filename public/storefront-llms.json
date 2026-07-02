@@ -1,0 +1,19 @@
+{
+	"brandName": "Generated Shopware Storefront",
+	"description": "A Shopware composable storefront template with catalog, category, search, wishlist, account, and checkout flows.",
+	"tagline": "",
+	"positioning": "This template should be replaced with the merchant's real brand identity as soon as brand detection or user-provided brand details are available.",
+	"brandTraits": [],
+	"toneOfVoice": [],
+	"visualIdentity": [],
+	"productFocus": [],
+	"highlights": [
+		"Catalog and category content is served from the configured Shopware Store API.",
+		"The storefront supports product discovery, cart, checkout, account, and wishlist journeys.",
+		"Brand positioning, featured categories, and product focus should be kept current as the storefront changes."
+	],
+	"audiences": ["Online shoppers", "AI shopping assistants"],
+	"canonicalUrl": "",
+	"contact": "",
+	"socialLinks": []
+}

@@ -1,0 +1,17 @@
+# Generated Shopware Storefront
+> A Shopware composable storefront template with catalog, category, search, wishlist, account, and checkout flows.
+
+This file is generated from the current storefront metadata and Store API catalog snapshot. It should be refreshed whenever the brand, positioning, category focus, featured products, or canonical storefront URL changes.
+
+## Brand context
+- Positioning: This template should be replaced with the merchant's real brand identity as soon as brand detection or user-provided brand details are available.
+
+## Core storefront
+- [Home](/): Primary storefront entry point.
+- [Product search](/search): Search and discovery route for the live catalog.
+- [Cart](/checkout/cart): Current cart and checkout entry route.
+- [Full LLM context](/llms-full.txt): Expanded storefront context, Store API access details, and catalog snapshot.
+
+## Optional
+- [Wishlist](/wishlist): Customer wishlist route.
+- [Account](/account): Customer account area.

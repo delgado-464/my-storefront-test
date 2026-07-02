@@ -1,0 +1,29 @@
+# Generated Shopware Storefront full storefront context
+> A Shopware composable storefront template with catalog, category, search, wishlist, account, and checkout flows.
+
+## Brand context
+- Brand name: Generated Shopware Storefront
+- Description: A Shopware composable storefront template with catalog, category, search, wishlist, account, and checkout flows.
+- Canonical storefront: Not configured
+- Positioning: This template should be replaced with the merchant's real brand identity as soon as brand detection or user-provided brand details are available.
+- Audiences: Online shoppers, AI shopping assistants
+
+## Storefront highlights
+- Catalog and category content is served from the configured Shopware Store API.
+- The storefront supports product discovery, cart, checkout, account, and wishlist journeys.
+- Brand positioning, featured categories, and product focus should be kept current as the storefront changes.
+
+## Storefront API
+Store API details are injected when StoreForge generates or publishes a merchant storefront. The checked-in template intentionally does not embed demo catalog data, product IDs, category paths, or a Store API access key.
+
+- Store API endpoint: Not configured in the template file.
+- Store API access key: Not configured in the template file.
+- Catalog snapshots are generated only when `NUXT_PUBLIC_SHOPWARE_ENDPOINT` and `NUXT_PUBLIC_SHOPWARE_ACCESS_TOKEN` are provided.
+
+## Important routes
+- Home: /
+- Search: /search
+- Cart: /checkout/cart
+- Checkout: /checkout
+- Account: /account
+- Wishlist: /wishlist
