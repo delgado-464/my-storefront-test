@@ -40,4 +40,4 @@ This file is generated from the current storefront metadata and Store API catalo
 - [Wishlist](https://store.experiencestudio.ai/wishlist): Customer wishlist route.
 - [Account](https://store.experiencestudio.ai/account): Customer account area.
 
-Generated: 2026-07-17T22:50:21.658Z
+Generated: 2026-07-17T23:02:37.966Z
