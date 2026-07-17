@@ -5,7 +5,7 @@
 - Brand name: Generated Shopware Storefront
 - Description: A Shopware composable storefront template with catalog, category, search, wishlist, account, and checkout flows.
 - Canonical storefront: https://store.experiencestudio.ai/b32e80bb-ed98-4210-9470-f7bbbd104ad4/
-- Generated: 2026-07-02T10:50:39.442Z
+- Generated: 2026-07-17T22:50:21.658Z
 - Positioning: This template should be replaced with the merchant's real brand identity as soon as brand detection or user-provided brand details are available.
 - Audiences: Online shoppers, AI shopping assistants
 
