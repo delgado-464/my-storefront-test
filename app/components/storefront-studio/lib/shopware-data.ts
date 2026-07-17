@@ -46,12 +46,7 @@ export function stockPhotoMeta(url: string): StockPhotoMeta | null {
 	const id = url.match(/photo-[a-zA-Z0-9-]+/)?.[0];
 	if (!id) return null;
 	const photo = stockPhotoById.get(id);
-	if (
-		!photo ||
-		photo.centerBrightness === undefined ||
-		photo.brightness === undefined
-	)
-		return null;
+	if (!photo || photo.centerBrightness === undefined || photo.brightness === undefined) return null;
 	return {
 		brightness: photo.brightness,
 		centerBrightness: photo.centerBrightness,
@@ -77,10 +72,7 @@ export function imageMode(url: string): "light" | "dark" {
  * photos so a row of collection cards reads as varied even when Shopware has
  * no media set on those categories.
  */
-export function pickStockPhoto(
-	seed: string,
-	preferredCategory?: string,
-): string {
+export function pickStockPhoto(seed: string, preferredCategory?: string): string {
 	const photos = stockPhotos.photos;
 	if (!photos || photos.length === 0) return "";
 	let pool =
@@ -93,15 +85,12 @@ export function pickStockPhoto(
 			: photos;
 	const usablePool = pool.filter((photo) => photo.verified !== false);
 	if (usablePool.length > 0) pool = usablePool;
-	if (pool.length === 0)
-		pool = photos.filter((photo) => photo.verified !== false);
+	if (pool.length === 0) pool = photos.filter((photo) => photo.verified !== false);
 	if (pool.length === 0) pool = photos;
 	const verifiedPool = pool.filter((photo) => photo.verified === true);
 	if (verifiedPool.length > 0) pool = verifiedPool;
 	if (preferredCategory) {
-		const primaryCategoryPool = pool.filter(
-			(photo) => photo.categories[0] === preferredCategory,
-		);
+		const primaryCategoryPool = pool.filter((photo) => photo.categories[0] === preferredCategory);
 		if (primaryCategoryPool.length > 0) pool = primaryCategoryPool;
 	}
 	const chosen = pool[stableHash(seed) % pool.length];
@@ -225,17 +214,11 @@ export function productImage(
 	const name = productTitle(product);
 	const inferred = preferredCategory ?? inferStockCategoryFromName(name);
 	return (
-		pickStockPhoto(
-			product.id || product.productNumber || name || fallback,
-			inferred,
-		) || fallback
+		pickStockPhoto(product.id || product.productNumber || name || fallback, inferred) || fallback
 	);
 }
 
-export function productDescription(
-	product: Schemas["Product"],
-	fallback = "",
-): string {
+export function productDescription(product: Schemas["Product"], fallback = ""): string {
 	return (
 		product.translated?.description ||
 		product.translated?.metaDescription ||
@@ -244,10 +227,7 @@ export function productDescription(
 	);
 }
 
-export function productMeta(
-	product: Schemas["Product"],
-	fallback = "Shopware product",
-): string {
+export function productMeta(product: Schemas["Product"], fallback = "Shopware product"): string {
 	return (
 		translatedName(product.manufacturer) ||
 		translatedName(product.deliveryTime) ||
@@ -284,12 +264,9 @@ export function productListPrice(
 	product: Schemas["Product"],
 	getFormattedPrice: (price: number | undefined) => string,
 ): string {
-	const listPrice = (
-		product.calculatedPrice?.listPrice as { price?: number } | null | undefined
-	)?.price;
-	return listPrice
-		? getFormattedPrice(listPrice)
-		: productPrice(product, getFormattedPrice);
+	const listPrice = (product.calculatedPrice?.listPrice as { price?: number } | null | undefined)
+		?.price;
+	return listPrice ? getFormattedPrice(listPrice) : productPrice(product, getFormattedPrice);
 }
 
 type ProductWithReviews = Schemas["Product"] & {
@@ -301,8 +278,7 @@ type ProductWithReviews = Schemas["Product"] & {
 export function productRatingValue(
 	product: Schemas["Product"] | null | undefined,
 ): number | null {
-	const rating = (product as ProductWithReviews | null | undefined)
-		?.ratingAverage;
+	const rating = (product as ProductWithReviews | null | undefined)?.ratingAverage;
 	return typeof rating === "number" && Number.isFinite(rating)
 		? Math.max(0, Math.min(5, rating))
 		: null;
@@ -323,16 +299,12 @@ export function productReviewCountValue(
 	return Math.floor(count);
 }
 
-export function productRating(
-	product: Schemas["Product"] | null | undefined,
-): string {
+export function productRating(product: Schemas["Product"] | null | undefined): string {
 	const rating = productRatingValue(product);
 	return rating === null ? "" : rating.toFixed(1);
 }
 
-export function productRatingCount(
-	product: Schemas["Product"] | null | undefined,
-): string {
+export function productRatingCount(product: Schemas["Product"] | null | undefined): string {
 	const count = productReviewCountValue(product);
 	if (count <= 0) return "";
 	return `${count} ${count === 1 ? "review" : "reviews"}`;
@@ -352,9 +324,7 @@ export function selectIntentMatchedProducts(
 	if (!Array.isArray(products) || products.length === 0) return [];
 	const terms = productIntentTerms(source);
 	if (terms.length < 2) return products;
-	const matchedProducts = products.filter(
-		(product) => productIntentScore(product, terms) > 0,
-	);
+	const matchedProducts = products.filter((product) => productIntentScore(product, terms) > 0);
 	return matchedProducts.length > 0 ? matchedProducts : products;
 }
 
@@ -369,9 +339,7 @@ function productIntentTerms(source: ProductIntentSource): string[] {
 			if (Array.isArray(value)) {
 				for (const nested of value) {
 					if (nested && typeof nested === "object") {
-						for (const nestedValue of Object.values(
-							nested as Record<string, unknown>,
-						)) {
+						for (const nestedValue of Object.values(nested as Record<string, unknown>)) {
 							if (typeof nestedValue === "string") textParts.push(nestedValue);
 						}
 					}
@@ -389,10 +357,7 @@ function productIntentTerms(source: ProductIntentSource): string[] {
 	return terms.slice(0, 40);
 }
 
-function productIntentScore(
-	product: Schemas["Product"],
-	terms: string[],
-): number {
+function productIntentScore(product: Schemas["Product"], terms: string[]): number {
 	const productTerms = new Set(tokenizeIntent(productSearchText(product)));
 	let score = 0;
 	for (const term of terms) {
@@ -418,12 +383,9 @@ function productSearchText(product: Schemas["Product"]): string {
 			parts.push(getTranslatedProperty(property.group, "name") || "");
 		}
 	}
-	const categories = (product as { categories?: Array<NamedEntity> })
-		.categories;
+	const categories = (product as { categories?: Array<NamedEntity> }).categories;
 	for (const category of categories ?? []) parts.push(translatedName(category));
-	return parts
-		.filter((part): part is string => typeof part === "string")
-		.join(" ");
+	return parts.filter((part): part is string => typeof part === "string").join(" ");
 }
 
 const INTENT_STOP_WORDS = new Set([
@@ -468,17 +430,10 @@ function tokenizeIntent(value: string): string[] {
 		.toLowerCase()
 		.replace(/&[a-z]+;/g, " ")
 		.split(/[^a-z0-9]+/g)
-		.filter(
-			(token) =>
-				token.length >= 3 &&
-				!/^\d+$/.test(token) &&
-				!INTENT_STOP_WORDS.has(token),
-		);
+		.filter((token) => token.length >= 3 && !/^\d+$/.test(token) && !INTENT_STOP_WORDS.has(token));
 }
 
-export function categoryPath(
-	category: Pick<NavigationCategory, "seoUrls">,
-): string {
+export function categoryPath(category: Pick<NavigationCategory, "seoUrls">): string {
 	const path = category.seoUrls?.[0]?.seoPathInfo;
 	return path ? `/${path.replace(/^\/+/, "")}` : "";
 }
@@ -492,19 +447,14 @@ export function matchesDataSource(
 	const paths = dataSource.collectionPaths ?? [];
 	if (ids.length === 0 && paths.length === 0) return true;
 	const path = categoryPath(category);
-	return (
-		(category.id ? ids.includes(category.id) : false) || paths.includes(path)
-	);
+	return (category.id ? ids.includes(category.id) : false) || paths.includes(path);
 }
 
 export function categoryTitle(category: NavigationCategory): string {
 	return getTranslatedProperty(category, "name") || translatedName(category);
 }
 
-export function categoryDescription(
-	category: NavigationCategory,
-	fallback = "Collection",
-): string {
+export function categoryDescription(category: NavigationCategory, fallback = "Collection"): string {
 	return category.translated?.description || fallback;
 }
 
@@ -512,10 +462,7 @@ export function categoryHref(category: NavigationCategory): LinkTarget {
 	return getCategoryRoute(category) || "/";
 }
 
-export function categoryImage(
-	category: NavigationCategory,
-	fallback: string,
-): string {
+export function categoryImage(category: NavigationCategory, fallback: string): string {
 	const fromShopware = getSmallestThumbnailUrl(category.media);
 	if (fromShopware) return fromShopware;
 	const name = categoryTitle(category);
@@ -548,36 +495,26 @@ export type CartDisplayItem = {
 const CART_IMAGE_FALLBACK =
 	"https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=600&q=80";
 
-export function lineItemImage(
-	item: Schemas["LineItem"],
-	fallback = CART_IMAGE_FALLBACK,
-): string {
-	const cover = (
-		item as { cover?: Parameters<typeof getSmallestThumbnailUrl>[0] }
-	).cover;
+export function lineItemImage(item: Schemas["LineItem"], fallback = CART_IMAGE_FALLBACK): string {
+	const cover = (item as { cover?: Parameters<typeof getSmallestThumbnailUrl>[0] }).cover;
 	const fromShopware = cover ? getSmallestThumbnailUrl(cover) : "";
 	if (fromShopware) return fromShopware;
 	const title = lineItemTitle(item);
 	return (
-		pickStockPhoto(
-			item.referencedId || title || fallback,
-			inferStockCategoryFromName(title),
-		) || fallback
+		pickStockPhoto(item.referencedId || title || fallback, inferStockCategoryFromName(title)) ||
+		fallback
 	);
 }
 
 export function lineItemTitle(item: Schemas["LineItem"]): string {
-	const payloadName = (
-		item.payload as { productName?: string; name?: string } | undefined
-	)?.productName;
+	const payloadName = (item.payload as { productName?: string; name?: string } | undefined)
+		?.productName;
 	return item.label || payloadName || "Item";
 }
 
 export function lineItemVariant(item: Schemas["LineItem"]): string {
 	const options = (
-		item.payload as
-			| { options?: Array<{ option?: string; group?: string }> }
-			| undefined
+		item.payload as { options?: Array<{ option?: string; group?: string }> } | undefined
 	)?.options;
 	if (!Array.isArray(options) || options.length === 0) return "";
 	return options
@@ -678,14 +615,10 @@ function cartSubtotalValue(
 	return undefined;
 }
 
-function cartItemsSubtotalValue(
-	items: Schemas["LineItem"][] | undefined,
-): number | undefined {
+function cartItemsSubtotalValue(items: Schemas["LineItem"][] | undefined): number | undefined {
 	if (!Array.isArray(items)) return undefined;
 	return items.reduce((sum, item) => {
 		const total = item.price?.totalPrice;
-		return typeof total === "number" && Number.isFinite(total)
-			? sum + total
-			: sum;
+		return typeof total === "number" && Number.isFinite(total) ? sum + total : sum;
 	}, 0);
 }

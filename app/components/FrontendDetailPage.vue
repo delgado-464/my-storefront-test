@@ -45,8 +45,7 @@ const { data, error } = await useAsyncData(
 		}
 
 		return {
-			productResponse:
-				responses[0].status === "fulfilled" ? responses[0].value : null,
+			productResponse: responses[0].status === "fulfilled" ? responses[0].value : null,
 		};
 	},
 );
@@ -63,38 +62,35 @@ if (!productResponse) {
 
 useProductJsonLD(productResponse.product);
 
-const { product } = useProduct(
-	productResponse.product,
-	productResponse.configurator,
-);
+const { product } = useProduct(productResponse.product, productResponse.configurator);
 
 useEntityPageHead(product, { mainShopTitle: "Shopware Frontends Demo Store" });
 
 const componentFields0 = {
-	eyebrow: "Limited Edition",
-	variantLabel: "Select Variant",
-	quantityLabel: "Quantity",
-	addToCartLabel: "Add to Cart",
-	soldOutLabel: "Sold Out",
-	shippingNote: "Free worldwide shipping",
-	careNote: "Hand wash only",
+  "eyebrow": "Limited Edition",
+  "variantLabel": "Select Variant",
+  "quantityLabel": "Quantity",
+  "addToCartLabel": "Add to Cart",
+  "soldOutLabel": "Sold Out",
+  "shippingNote": "Free worldwide shipping",
+  "careNote": "Hand wash only"
 } satisfies Record<string, unknown>;
 const componentFields1 = {
-	priceNote: "Limited run – 15 pieces",
+  "priceNote": "Limited run – 15 pieces"
 } satisfies Record<string, unknown>;
 const componentFields2 = {
-	thumbs: [
-		"https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1600&q=80",
-		"https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=1600&q=80",
-		"https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=1600&q=80",
-		"https://images.unsplash.com/photo-1517705008128-361805f42e86?auto=format&fit=crop&w=1600&q=80",
-	],
-	moreLabel: "+2 more views",
-	hero: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1600&q=80",
-	captionNo: "01",
-	captionName: "Studio View",
-	side: "https://images.unsplash.com/photo-1567016432779-094069958ea5?auto=format&fit=crop&w=1600&q=80",
-	sideCap: "Close‑up detail",
+  "thumbs": [
+    "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1600&q=80",
+    "https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=1600&q=80",
+    "https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=1600&q=80",
+    "https://images.unsplash.com/photo-1517705008128-361805f42e86?auto=format&fit=crop&w=1600&q=80"
+  ],
+  "moreLabel": "+2 more views",
+  "hero": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1600&q=80",
+  "captionNo": "01",
+  "captionName": "Studio View",
+  "side": "https://images.unsplash.com/photo-1567016432779-094069958ea5?auto=format&fit=crop&w=1600&q=80",
+  "sideCap": "Close‑up detail"
 } satisfies Record<string, unknown>;
 </script>
 

@@ -1,30 +1,14 @@
 {
-	"name": "Manifesto",
-	"description": "Centered statement-of-intent — a spinning star inside a pulsing chip, a three-line title with italic middle, then three numbered columns with a rule that draws in on hover. Italic signoff at the bottom.",
-	"fields": [
-		{ "key": "rail", "type": "string", "description": "Eyebrow rail." },
-		{ "key": "lineA", "type": "string", "description": "Title line 1." },
-		{
-			"key": "lineB",
-			"type": "string",
-			"description": "Title line 2 (italic)."
-		},
-		{ "key": "lineC", "type": "string", "description": "Title line 3." },
-		{
-			"key": "points",
-			"type": "array<point>",
-			"description": "Three principles."
-		},
-		{
-			"key": "points[].title",
-			"type": "string",
-			"description": "Principle headline."
-		},
-		{
-			"key": "points[].body",
-			"type": "string",
-			"description": "Principle body (~25 words)."
-		},
-		{ "key": "signoff", "type": "string", "description": "Italic signoff." }
-	]
+  "name": "Manifesto",
+  "description": "Centered statement-of-intent — a spinning star inside a pulsing chip, a three-line title with italic middle, then three numbered columns with a rule that draws in on hover. Italic signoff at the bottom.",
+  "fields": [
+    { "key": "rail",             "type": "string", "description": "Eyebrow rail." },
+    { "key": "lineA",            "type": "string", "description": "Title line 1." },
+    { "key": "lineB",            "type": "string", "description": "Title line 2 (italic)." },
+    { "key": "lineC",            "type": "string", "description": "Title line 3." },
+    { "key": "points",           "type": "array<point>", "description": "Three principles." },
+    { "key": "points[].title",   "type": "string", "description": "Principle headline." },
+    { "key": "points[].body",    "type": "string", "description": "Principle body (~25 words)." },
+    { "key": "signoff",          "type": "string", "description": "Italic signoff." }
+  ]
 }

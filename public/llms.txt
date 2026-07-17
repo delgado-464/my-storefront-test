@@ -7,11 +7,37 @@ This file is generated from the current storefront metadata and Store API catalo
 - Positioning: This template should be replaced with the merchant's real brand identity as soon as brand detection or user-provided brand details are available.
 
 ## Core storefront
-- [Home](/): Primary storefront entry point.
-- [Product search](/search): Search and discovery route for the live catalog.
-- [Cart](/checkout/cart): Current cart and checkout entry route.
-- [Full LLM context](/llms-full.txt): Expanded storefront context, Store API access details, and catalog snapshot.
+- [Home](https://store.experiencestudio.ai/): Primary storefront entry point.
+- [Product search](https://store.experiencestudio.ai/search): Search and discovery route for the live catalog.
+- [Cart](https://store.experiencestudio.ai/checkout/cart): Current cart and checkout entry route.
+- [Full LLM context](https://store.experiencestudio.ai/llms-full.txt): Expanded storefront context, Store API access details, and catalog snapshot.
+
+## Categories
+- [Home](https://store.experiencestudio.ai/home): Storefront category.
+- [Footer](https://store.experiencestudio.ai/footer): Storefront category.
+- [Shop Information](https://store.experiencestudio.ai/shop-information): Storefront category.
+- [Customer Service](https://store.experiencestudio.ai/customer-service): Storefront category.
+- [Legal & Company](https://store.experiencestudio.ai/legal-company): Storefront category.
+- [Stay Connected](https://store.experiencestudio.ai/stay-connected): Storefront category.
+- [About Us](https://store.experiencestudio.ai/about-us): Storefront category.
+- [Mon-Fri, 9 am - 5 pm Service hotline](https://store.experiencestudio.ai/mon-fri-9-am-5-pm-service-hotline): Storefront category.
+- [Alexanderplatz 123, 10178 Berlin](https://store.experiencestudio.ai/alexanderplatz-123-10178-berlin): Storefront category.
+- [info@demoshop.com](https://store.experiencestudio.ai/info-demoshop-com): Storefront category.
+- [Contact Us](https://store.experiencestudio.ai/contact-us): Storefront category.
+- [Returns](https://store.experiencestudio.ai/returns): Storefront category.
+
+## Products
+- [Cobalt Bamboo Teapot](https://store.experiencestudio.ai/detail/019d27e298b279b395c84ed25a0b90e4): A teapot featuring a deep blue glaze, natural base, and a curved bamboo handle.
+- [Ivory Speckled Vase](https://store.experiencestudio.ai/detail/019efad532ea7546b59a4cef9511e39a): A light ivory vase with delicate speckles, adding subtle texture and depth.
+- [Lorem](https://store.experiencestudio.ai/detail/019d3bcf1dd07cdb80472114fa03083b): Catalog product.
+- [Lorem](https://store.experiencestudio.ai/detail/019d3bd011e97922b3671baa6df3d8c6): Catalog product.
+- [Lorem 2](https://store.experiencestudio.ai/detail/019d28207550736a9301261ad656bbd1): Catalog product.
+- [Loren](https://store.experiencestudio.ai/detail/019d27ff3ae57bf7bf455b1b04e3deb4): Catalog product.
+- [Mint Mug](https://store.experiencestudio.ai/detail/019d36baa9e376258af80386a4cd8c28): Catalog product.
+- [Moon Phase Object](https://store.experiencestudio.ai/detail/019eface6f887747b211f23d845aeda7): A decorative ceramic piece featuring hand-applied moon phase motifs on an ivory surface. Height: 9 cm Diameter: 8 cm Capacity: approx. 300 ml
 
 ## Optional
-- [Wishlist](/wishlist): Customer wishlist route.
-- [Account](/account): Customer account area.
+- [Wishlist](https://store.experiencestudio.ai/wishlist): Customer wishlist route.
+- [Account](https://store.experiencestudio.ai/account): Customer account area.
+
+Generated: 2026-07-02T10:50:39.442Z

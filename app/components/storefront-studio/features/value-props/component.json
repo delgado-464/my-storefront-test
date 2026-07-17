@@ -1,33 +1,17 @@
 {
-	"name": "Value Props",
-	"description": "Image-and-list value section — portrait left with pulsing stamp, four bordered list items with tick chips that flip to accent on hover, and a hero metric card beneath.",
-	"fields": [
-		{ "key": "image", "type": "url", "description": "Studio image." },
-		{ "key": "stamp", "type": "string", "description": "Image stamp text." },
-		{ "key": "rail", "type": "string", "description": "Eyebrow." },
-		{ "key": "titleA", "type": "string", "description": "Title line 1." },
-		{
-			"key": "titleB",
-			"type": "string",
-			"description": "Title line 2 (italic)."
-		},
-		{ "key": "props", "type": "array<prop>", "description": "Four props." },
-		{
-			"key": "props[].title",
-			"type": "string",
-			"description": "Prop heading."
-		},
-		{ "key": "props[].body", "type": "string", "description": "Prop body." },
-		{
-			"key": "metric.number",
-			"type": "string",
-			"description": "Metric figure."
-		},
-		{ "key": "metric.label", "type": "string", "description": "Metric label." },
-		{
-			"key": "metric.sub",
-			"type": "string",
-			"description": "Italic supporting line."
-		}
-	]
+  "name": "Value Props",
+  "description": "Image-and-list value section — portrait left with pulsing stamp, four bordered list items with tick chips that flip to accent on hover, and a hero metric card beneath.",
+  "fields": [
+    { "key": "image",            "type": "url",    "description": "Studio image." },
+    { "key": "stamp",            "type": "string", "description": "Image stamp text." },
+    { "key": "rail",             "type": "string", "description": "Eyebrow." },
+    { "key": "titleA",           "type": "string", "description": "Title line 1." },
+    { "key": "titleB",           "type": "string", "description": "Title line 2 (italic)." },
+    { "key": "props",            "type": "array<prop>", "description": "Four props." },
+    { "key": "props[].title",    "type": "string", "description": "Prop heading." },
+    { "key": "props[].body",     "type": "string", "description": "Prop body." },
+    { "key": "metric.number",    "type": "string", "description": "Metric figure." },
+    { "key": "metric.label",     "type": "string", "description": "Metric label." },
+    { "key": "metric.sub",       "type": "string", "description": "Italic supporting line." }
+  ]
 }

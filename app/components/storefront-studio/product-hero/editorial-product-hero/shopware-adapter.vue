@@ -6,12 +6,7 @@ import {
 } from "@shopware/helpers";
 import { computed, ref, toRef } from "vue";
 import type { Schemas } from "#shopware";
-import {
-	productImage,
-	productPrice,
-	productRating,
-	productRatingCount,
-} from "../../lib/shopware-data";
+import { productImage, productPrice, productRating, productRatingCount } from "../../lib/shopware-data";
 import ProductHero from "./component.vue";
 
 type ProductHeroImage = { url: string; alt?: string };
@@ -56,9 +51,7 @@ const {
 const isAdding = ref(false);
 
 const translated = computed(() => props.product.translated ?? {});
-const name = computed(
-	() => getProductName({ product: props.product }) || props.product.name || "",
-);
+const name = computed(() => getProductName({ product: props.product }) || props.product.name || "");
 const subtitle = computed(
 	() =>
 		props.product.manufacturer?.translated?.name ||
@@ -67,28 +60,21 @@ const subtitle = computed(
 		"",
 );
 const description = computed(() =>
-	plainText(
-		translated.value.description || translated.value.metaDescription || "",
-	),
+	plainText(translated.value.description || translated.value.metaDescription || ""),
 );
 const price = computed(() => productPrice(props.product, getFormattedPrice));
 const rating = computed(() => productRating(props.product));
 const ratingCount = computed(() => productRatingCount(props.product));
 const sku = computed(() =>
-	props.product.productNumber
-		? `No. ${props.product.productNumber}`
-		: props.product.id,
+	props.product.productNumber ? `No. ${props.product.productNumber}` : props.product.id,
 );
 const stockLabel = computed(() => {
 	if (!props.product.available) return props.soldOutLabel;
 	const stock = getAvailableStock.value;
-	if (typeof stock === "number" && stock > 0 && stock <= 6)
-		return `${stock} left`;
+	if (typeof stock === "number" && stock > 0 && stock <= 6) return `${stock} left`;
 	return "In stock";
 });
-const canAddToCart = computed(
-	() => !!props.product.available && !isLoadingOptions.value,
-);
+const canAddToCart = computed(() => !!props.product.available && !isLoadingOptions.value);
 
 const images = computed<ProductHeroImage[]>(() => {
 	const seen = new Set<string>();
@@ -111,15 +97,13 @@ const images = computed<ProductHeroImage[]>(() => {
 
 const variants = computed(() =>
 	getOptionGroups.value.map((group) => {
-		const groupName =
-			getTranslatedProperty(group, "name") || group.name || "Option";
+		const groupName = getTranslatedProperty(group, "name") || group.name || "Option";
 		return {
 			name: groupName,
 			options:
 				group.options?.map((option) => ({
 					id: option.id,
-					label:
-						getTranslatedProperty(option, "name") || option.name || "Option",
+					label: getTranslatedProperty(option, "name") || option.name || "Option",
 					selected: getSelectedOptions.value[groupName] === option.id,
 				})) ?? [],
 		};
@@ -128,9 +112,7 @@ const variants = computed(() =>
 
 const details = computed<DetailRow[]>(() => {
 	const rows: DetailRow[] = [];
-	const delivery =
-		props.product.deliveryTime?.translated?.name ||
-		props.product.deliveryTime?.name;
+	const delivery = props.product.deliveryTime?.translated?.name || props.product.deliveryTime?.name;
 	if (delivery) rows.push({ label: "Delivery", value: delivery });
 	const properties =
 		props.product.properties
@@ -155,19 +137,14 @@ async function onAddToCart() {
 		await addToCart();
 		pushSuccess(`${name.value} added to cart`);
 	} catch (error) {
-		pushError(
-			error instanceof Error ? error.message : "Could not add product to cart",
-		);
+		pushError(error instanceof Error ? error.message : "Could not add product to cart");
 	} finally {
 		isAdding.value = false;
 	}
 }
 
 function plainText(value: string) {
-	return value
-		.replace(/<[^>]*>/g, " ")
-		.replace(/\s+/g, " ")
-		.trim();
+	return value.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 }
 </script>
 

@@ -1,34 +1,18 @@
 {
-	"name": "Opening Line",
-	"description": "The first sentence of a story rendered word-by-word at huge type, with two or three words italicised in the accent colour. A cinematic title card; pair with a long-form essay below.",
-	"fields": [
-		{ "key": "rail", "type": "string", "description": "Top rail." },
-		{ "key": "wordA", "type": "string", "description": "Word 1." },
-		{
-			"key": "wordB",
-			"type": "string",
-			"description": "Word 2 (italic accent)."
-		},
-		{ "key": "wordC", "type": "string", "description": "Word 3." },
-		{
-			"key": "wordD",
-			"type": "string",
-			"description": "Word 4 (italic accent)."
-		},
-		{ "key": "wordE", "type": "string", "description": "Word 5." },
-		{ "key": "wordF", "type": "string", "description": "Word 6." },
-		{ "key": "wordG", "type": "string", "description": "Word 7." },
-		{
-			"key": "wordH",
-			"type": "string",
-			"description": "Word 8 (italic accent)."
-		},
-		{ "key": "wordI", "type": "string", "description": "Word 9." },
-		{ "key": "wordJ", "type": "string", "description": "Word 10." },
-		{
-			"key": "footer",
-			"type": "string",
-			"description": "Italic footnote attribution."
-		}
-	]
+  "name": "Opening Line",
+  "description": "The first sentence of a story rendered word-by-word at huge type, with two or three words italicised in the accent colour. A cinematic title card; pair with a long-form essay below.",
+  "fields": [
+    { "key": "rail",   "type": "string", "description": "Top rail." },
+    { "key": "wordA",  "type": "string", "description": "Word 1." },
+    { "key": "wordB",  "type": "string", "description": "Word 2 (italic accent)." },
+    { "key": "wordC",  "type": "string", "description": "Word 3." },
+    { "key": "wordD",  "type": "string", "description": "Word 4 (italic accent)." },
+    { "key": "wordE",  "type": "string", "description": "Word 5." },
+    { "key": "wordF",  "type": "string", "description": "Word 6." },
+    { "key": "wordG",  "type": "string", "description": "Word 7." },
+    { "key": "wordH",  "type": "string", "description": "Word 8 (italic accent)." },
+    { "key": "wordI",  "type": "string", "description": "Word 9." },
+    { "key": "wordJ",  "type": "string", "description": "Word 10." },
+    { "key": "footer", "type": "string", "description": "Italic footnote attribution." }
+  ]
 }

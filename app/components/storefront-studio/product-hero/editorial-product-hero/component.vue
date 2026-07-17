@@ -1,11 +1,6 @@
 <script setup lang="ts">
 type ProductHeroImage = { url: string; alt?: string };
-type VariantOption = {
-	id: string;
-	label: string;
-	selected?: boolean;
-	disabled?: boolean;
-};
+type VariantOption = { id: string; label: string; selected?: boolean; disabled?: boolean };
 type VariantGroup = { name: string; options: VariantOption[] };
 type DetailRow = { label: string; value: string };
 
@@ -45,21 +40,15 @@ const props = withDefaults(
 		rating: "4.9",
 		ratingCount: "68 reviews",
 		images: () => [
-			{
-				url: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1400&q=80",
-				alt: "Handcrafted product",
-			},
+			{ url: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1400&q=80", alt: "Handcrafted product" },
 		],
 		variantLabel: "Finish",
 		variants: () => [
-			{
-				name: "Finish",
-				options: [
-					{ id: "brass", label: "Aged brass", selected: true },
-					{ id: "blackened", label: "Blackened brass" },
-					{ id: "nickel", label: "Polished nickel" },
-				],
-			},
+			{ name: "Finish", options: [
+				{ id: "brass", label: "Aged brass", selected: true },
+				{ id: "blackened", label: "Blackened brass" },
+				{ id: "nickel", label: "Polished nickel" },
+			]},
 		],
 		quantityLabel: "Qty",
 		quantity: 1,
@@ -79,12 +68,8 @@ const emit = defineEmits<{
 	"add-to-cart": [];
 }>();
 
-function setQuantity(next: number) {
-	emit("update:quantity", Math.max(1, next));
-}
-function selectVariant(groupName: string, optionId: string) {
-	emit("select-variant", groupName, optionId);
-}
+function setQuantity(next: number) { emit("update:quantity", Math.max(1, next)); }
+function selectVariant(groupName: string, optionId: string) { emit("select-variant", groupName, optionId); }
 </script>
 
 <template>

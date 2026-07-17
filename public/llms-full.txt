@@ -4,7 +4,8 @@
 ## Brand context
 - Brand name: Generated Shopware Storefront
 - Description: A Shopware composable storefront template with catalog, category, search, wishlist, account, and checkout flows.
-- Canonical storefront: Not configured
+- Canonical storefront: https://store.experiencestudio.ai/b32e80bb-ed98-4210-9470-f7bbbd104ad4/
+- Generated: 2026-07-02T10:50:39.442Z
 - Positioning: This template should be replaced with the merchant's real brand identity as soon as brand detection or user-provided brand details are available.
 - Audiences: Online shoppers, AI shopping assistants
 
@@ -14,16 +15,87 @@
 - Brand positioning, featured categories, and product focus should be kept current as the storefront changes.
 
 ## Storefront API
-Store API details are injected when StoreForge generates or publishes a merchant storefront. The checked-in template intentionally does not embed demo catalog data, product IDs, category paths, or a Store API access key.
+The storefront uses the public Shopware Store API. The access token below is the public sales-channel Store API token used by this generated storefront, not an Admin API secret.
 
-- Store API endpoint: Not configured in the template file.
-- Store API access key: Not configured in the template file.
-- Catalog snapshots are generated only when `NUXT_PUBLIC_SHOPWARE_ENDPOINT` and `NUXT_PUBLIC_SHOPWARE_ACCESS_TOKEN` are provided.
+- Store API endpoint: https://valleceramicstudio.com/store-api/
+- Store API access key: SWSCSJQZRVZRVNC1BXP2Q3Z2EQ
+- Authentication header: `sw-access-key: <Store API access key>`
+- Content header: `content-type: application/json`
+- Search products: `POST /search` with a JSON body such as `{ "limit": 10, "page": 1, "term": "query" }`.
+- List categories: `POST /category` with a JSON body such as `{ "limit": 50, "associations": { "children": {} } }`.
+- Load a product: `POST /product/{productId}`.
+- Resolve storefront SEO paths in the Nuxt app through the catch-all route backed by Shopware SEO URLs.
 
 ## Important routes
-- Home: /
-- Search: /search
-- Cart: /checkout/cart
-- Checkout: /checkout
-- Account: /account
-- Wishlist: /wishlist
+- Home: https://store.experiencestudio.ai/
+- Search: https://store.experiencestudio.ai/search
+- Cart: https://store.experiencestudio.ai/checkout/cart
+- Checkout: https://store.experiencestudio.ai/checkout
+- Account: https://store.experiencestudio.ai/account
+- Wishlist: https://store.experiencestudio.ai/wishlist
+
+## Current category snapshot
+- Home: https://store.experiencestudio.ai/home
+  - Collection: https://store.experiencestudio.ai/collection
+  - Studio Berlin: https://store.experiencestudio.ai/studio-berlin
+  - Contact: https://store.experiencestudio.ai/contact
+  - Workshops: https://store.experiencestudio.ai/workshops
+- Footer: https://store.experiencestudio.ai/footer
+  - Shop Information: https://store.experiencestudio.ai/shop-information
+  - Customer Service: https://store.experiencestudio.ai/customer-service
+  - Legal & Company: https://store.experiencestudio.ai/legal-company
+  - Stay Connected: https://store.experiencestudio.ai/stay-connected
+- Shop Information: https://store.experiencestudio.ai/shop-information
+  - About Us: https://store.experiencestudio.ai/about-us
+  - Mon-Fri, 9 am - 5 pm Service hotline: https://store.experiencestudio.ai/mon-fri-9-am-5-pm-service-hotline
+  - Alexanderplatz 123, 10178 Berlin: https://store.experiencestudio.ai/alexanderplatz-123-10178-berlin
+  - info@demoshop.com: https://store.experiencestudio.ai/info-demoshop-com
+- Customer Service: https://store.experiencestudio.ai/customer-service
+  - Contact Us: https://store.experiencestudio.ai/contact-us
+  - Returns: https://store.experiencestudio.ai/returns
+  - Payments: https://store.experiencestudio.ai/payments
+  - Shipping: https://store.experiencestudio.ai/shipping
+- Legal & Company: https://store.experiencestudio.ai/legal-company
+  - Imprint: https://store.experiencestudio.ai/imprint
+  - Terms and Conditions: https://store.experiencestudio.ai/terms-and-conditions
+  - Privacy Policy: https://store.experiencestudio.ai/privacy-policy
+  - Cancellation Policy: https://store.experiencestudio.ai/cancellation-policy
+- Stay Connected: https://store.experiencestudio.ai/stay-connected
+  - Follow for the latest updates: https://store.experiencestudio.ai/follow-for-the-latest-updates
+  - Subscribe to our newsletter: https://store.experiencestudio.ai/subscribe-to-our-newsletter
+  - Follow us on social media: https://store.experiencestudio.ai/follow-us-on-social-media
+  - Instagram: https://store.experiencestudio.ai/instagram
+- About Us: https://store.experiencestudio.ai/about-us
+- Mon-Fri, 9 am - 5 pm Service hotline: https://store.experiencestudio.ai/mon-fri-9-am-5-pm-service-hotline
+- Alexanderplatz 123, 10178 Berlin: https://store.experiencestudio.ai/alexanderplatz-123-10178-berlin
+- info@demoshop.com: https://store.experiencestudio.ai/info-demoshop-com
+- Contact Us: https://store.experiencestudio.ai/contact-us
+- Returns: https://store.experiencestudio.ai/returns
+- Payments: https://store.experiencestudio.ai/payments
+- Shipping: https://store.experiencestudio.ai/shipping
+- Imprint: https://store.experiencestudio.ai/imprint
+- Terms and Conditions: https://store.experiencestudio.ai/terms-and-conditions
+- Privacy Policy: https://store.experiencestudio.ai/privacy-policy
+- Cancellation Policy: https://store.experiencestudio.ai/cancellation-policy
+- Follow for the latest updates: https://store.experiencestudio.ai/follow-for-the-latest-updates
+- Subscribe to our newsletter: https://store.experiencestudio.ai/subscribe-to-our-newsletter
+- Follow us on social media: https://store.experiencestudio.ai/follow-us-on-social-media
+- Instagram: https://store.experiencestudio.ai/instagram
+- Collection: https://store.experiencestudio.ai/collection
+- Studio Berlin: https://store.experiencestudio.ai/studio-berlin
+
+## Current product snapshot
+- Cobalt Bamboo Teapot: https://store.experiencestudio.ai/detail/019d27e298b279b395c84ed25a0b90e4 - A teapot featuring a deep blue glaze, natural base, and a curved bamboo handle.
+- Ivory Speckled Vase: https://store.experiencestudio.ai/detail/019efad532ea7546b59a4cef9511e39a - A light ivory vase with delicate speckles, adding subtle texture and depth.
+- Lorem: https://store.experiencestudio.ai/detail/019d3bcf1dd07cdb80472114fa03083b
+- Lorem: https://store.experiencestudio.ai/detail/019d3bd011e97922b3671baa6df3d8c6
+- Lorem 2: https://store.experiencestudio.ai/detail/019d28207550736a9301261ad656bbd1
+- Loren: https://store.experiencestudio.ai/detail/019d27ff3ae57bf7bf455b1b04e3deb4
+- Mint Mug: https://store.experiencestudio.ai/detail/019d36baa9e376258af80386a4cd8c28
+- Moon Phase Object: https://store.experiencestudio.ai/detail/019eface6f887747b211f23d845aeda7 - A decorative ceramic piece featuring hand-applied moon phase motifs on an ivory surface. Height: 9 cm Diameter: 8 cm Capacity: approx. 300 ml
+- Soft Green: https://store.experiencestudio.ai/detail/019d27eda0c37173963da76cf3eba99f
+- Soft Mint Cup: https://store.experiencestudio.ai/detail/019d36c46ed07eab9ba30124d37f15a9
+
+## Maintenance notes
+- Keep `public/storefront-llms.json` aligned with major brand, positioning, audience, category, and product focus changes.
+- Run `bun run generate:llms` after updating the metadata so `public/llms.txt` and `public/llms-full.txt` reflect the latest storefront.

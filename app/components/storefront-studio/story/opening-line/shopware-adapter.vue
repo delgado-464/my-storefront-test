@@ -28,8 +28,7 @@ withDefaults(
 		wordH: "coats",
 		wordI: "were",
 		wordJ: "heavy.",
-		footer:
-			"— First line of the spring 26 dispatch · written 4 February in Antwerp.",
+		footer: "— First line of the spring 26 dispatch · written 4 February in Antwerp.",
 	},
 );
 </script>

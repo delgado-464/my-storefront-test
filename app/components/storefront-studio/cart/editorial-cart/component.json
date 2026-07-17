@@ -1,53 +1,21 @@
 {
-	"name": "Editorial Cart",
-	"description": "Editorial cart with portrait product images, serif item titles, italic variants and an underline-style Remove action. Wide layout reveals a two-column summary; narrow layout collapses into a single column for the mini-cart drawer.",
-	"adapter": {
-		"kind": "shopware-cart",
-		"source": "component.vue",
-		"shopware": "shopware-adapter.vue",
-		"css": "component.css"
-	},
-	"fields": [
-		{
-			"key": "eyebrow",
-			"type": "string",
-			"description": "Small eyebrow line above the title (e.g. \"Selected for you\")."
-		},
-		{ "key": "title", "type": "string", "description": "Cart heading." },
-		{
-			"key": "emptyMessage",
-			"type": "string",
-			"description": "Message shown when cart is empty."
-		},
-		{
-			"key": "continueLabel",
-			"type": "string",
-			"description": "Empty-cart return link label."
-		},
-		{
-			"key": "subtotalLabel",
-			"type": "string",
-			"description": "Subtotal row label."
-		},
-		{
-			"key": "subtotal",
-			"type": "string",
-			"description": "Subtotal placeholder for the static preview."
-		},
-		{
-			"key": "taxNote",
-			"type": "string",
-			"description": "Taxes & shipping disclosure."
-		},
-		{
-			"key": "checkoutLabel",
-			"type": "string",
-			"description": "Primary checkout CTA."
-		},
-		{
-			"key": "goToCartLabel",
-			"type": "string",
-			"description": "Mini-cart secondary action — open the full cart page."
-		}
-	]
+  "name": "Editorial Cart",
+  "description": "Editorial cart with portrait product images, serif item titles, italic variants and an underline-style Remove action. Wide layout reveals a two-column summary; narrow layout collapses into a single column for the mini-cart drawer.",
+  "adapter": {
+    "kind": "shopware-cart",
+    "source": "component.vue",
+    "shopware": "shopware-adapter.vue",
+    "css": "component.css"
+  },
+  "fields": [
+    { "key": "eyebrow",        "type": "string", "description": "Small eyebrow line above the title (e.g. \"Selected for you\")." },
+    { "key": "title",          "type": "string", "description": "Cart heading." },
+    { "key": "emptyMessage",   "type": "string", "description": "Message shown when cart is empty." },
+    { "key": "continueLabel",  "type": "string", "description": "Empty-cart return link label." },
+    { "key": "subtotalLabel",  "type": "string", "description": "Subtotal row label." },
+    { "key": "subtotal",       "type": "string", "description": "Subtotal placeholder for the static preview." },
+    { "key": "taxNote",        "type": "string", "description": "Taxes & shipping disclosure." },
+    { "key": "checkoutLabel",  "type": "string", "description": "Primary checkout CTA." },
+    { "key": "goToCartLabel",  "type": "string", "description": "Mini-cart secondary action — open the full cart page." }
+  ]
 }

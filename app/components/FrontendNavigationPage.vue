@@ -32,17 +32,13 @@ const { data, error } = await useAsyncData(
 
 				for (const response of responses) {
 					if (response.status === "rejected") {
-						console.error(
-							"[FrontendNavigationPage.vue]",
-							response.reason.message,
-						);
+						console.error("[FrontendNavigationPage.vue]", response.reason.message);
 						errors.value.push(response.reason.message);
 					}
 				}
 
 				return {
-					category:
-						responses[0].status === "fulfilled" ? responses[0].value : null,
+					category: responses[0].status === "fulfilled" ? responses[0].value : null,
 				};
 			},
 			{
@@ -68,23 +64,24 @@ const storefrontStudioListing = useListing({
 	listingType: "categoryListing",
 	categoryId: props.navigationId,
 });
-const { getElements: products, search: searchProducts } =
-	storefrontStudioListing;
+const { getElements: products, search: searchProducts } = storefrontStudioListing;
 
 await searchProducts({
 	limit: 24,
 	order: typeof route.query.order === "string" ? route.query.order : "name-asc",
-}).catch((error) => {
+	}).catch((error) => {
 	console.warn("[Shopware Experience Studio] Product listing failed", error);
 });
 const componentFields0 = {
-	rail: "All Collections",
-	title: "Explore Our Limited Editions",
+  "rail": "All Collections",
+  "title": "Explore Our Limited Editions"
 } satisfies Record<string, unknown>;
 const componentData0 = {
-	kind: "collection-products",
-	collectionPaths: ["/lighting"],
-	limit: 8,
+  "kind": "collection-products",
+  "collectionPaths": [
+    "/lighting"
+  ],
+  "limit": 8
 } satisfies Record<string, unknown>;
 </script>
 

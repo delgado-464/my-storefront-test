@@ -83,9 +83,14 @@ watch(
 );
 
 const headerFields = {
-	links: ["Home", "Collections", "About", "Contact"],
-	brand: "Studio Berlin",
-	bagCount: "0",
+  "links": [
+    "Home",
+    "Collections",
+    "About",
+    "Contact"
+  ],
+  "brand": "Studio Berlin",
+  "bagCount": "0"
 } satisfies Record<string, unknown>;
 </script>
 

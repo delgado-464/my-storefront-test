@@ -6,9 +6,11 @@ const storefrontStudioProductDataSource: {
 	collectionPaths?: string[];
 	limit?: number;
 } = {
-	kind: "collection-products",
-	collectionPaths: ["/lighting"],
-	limit: 8,
+  "kind": "collection-products",
+  "collectionPaths": [
+    "/lighting"
+  ],
+  "limit": 8
 };
 
 const storefrontStudioCollectionId = await (async () => {
@@ -18,9 +20,7 @@ const storefrontStudioCollectionId = await (async () => {
 	if (!path) return null;
 	const { resolvePath } = useNavigationSearch();
 	const resolved = await resolvePath(path).catch(() => null);
-	return resolved?.routeName === "frontend.navigation.page"
-		? resolved.foreignKey ?? null
-		: null;
+	return resolved?.routeName === "frontend.navigation.page" ? (resolved.foreignKey ?? null) : null;
 })();
 
 const storefrontStudioListing = storefrontStudioCollectionId
@@ -38,40 +38,32 @@ const products = computed(() => {
 });
 
 if (storefrontStudioListing) {
-	await storefrontStudioListing
-		.search({
-			limit: storefrontStudioProductDataSource.limit ?? 8,
-			order: "name-asc",
-		})
-		.catch((error) => {
-			console.warn(
-				"[Shopware Experience Studio] Product listing failed",
-				error,
-			);
-		});
+	await storefrontStudioListing.search({
+		limit: storefrontStudioProductDataSource.limit ?? 8,
+		order: "name-asc",
+	}).catch((error) => {
+		console.warn("[Shopware Experience Studio] Product listing failed", error);
+	});
 }
 
 if (!storefrontStudioListing || products.value.length === 0) {
-	await storefrontStudioFallbackListing
-		.search({
-			limit: storefrontStudioProductDataSource.limit ?? 8,
-			order: "name-asc",
-		})
-		.catch((error) => {
-			console.warn(
-				"[Shopware Experience Studio] Product fallback listing failed",
-				error,
-			);
-		});
+	await storefrontStudioFallbackListing.search({
+		limit: storefrontStudioProductDataSource.limit ?? 8,
+		order: "name-asc",
+	}).catch((error) => {
+		console.warn("[Shopware Experience Studio] Product fallback listing failed", error);
+	});
 }
 const componentFields0 = {
-	rail: "All Collections",
-	title: "Explore Our Limited Editions",
+  "rail": "All Collections",
+  "title": "Explore Our Limited Editions"
 } satisfies Record<string, unknown>;
 const componentData0 = {
-	kind: "collection-products",
-	collectionPaths: ["/lighting"],
-	limit: 8,
+  "kind": "collection-products",
+  "collectionPaths": [
+    "/lighting"
+  ],
+  "limit": 8
 } satisfies Record<string, unknown>;
 </script>
 

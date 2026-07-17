@@ -1,24 +1,16 @@
 {
-	"name": "Author Bio",
-	"description": "A two-column author page — vertical portrait with italic caption on the left; a name, a one-line role, a paragraph of biography, three labelled facts, and a contact line on the right.",
-	"fields": [
-		{
-			"key": "portrait",
-			"type": "url",
-			"description": "Author portrait (3:4)."
-		},
-		{
-			"key": "caption",
-			"type": "string",
-			"description": "Italic portrait caption."
-		},
-		{ "key": "rail", "type": "string", "description": "Section rail." },
-		{ "key": "name", "type": "string", "description": "Author name." },
-		{ "key": "role", "type": "string", "description": "One-line role." },
-		{ "key": "bio", "type": "string", "description": "Biography paragraph." },
-		{ "key": "lives", "type": "string", "description": "Lives-in value." },
-		{ "key": "trained", "type": "string", "description": "Trained-at value." },
-		{ "key": "current", "type": "string", "description": "Currently value." },
-		{ "key": "contact", "type": "string", "description": "Contact line." }
-	]
+  "name": "Author Bio",
+  "description": "A two-column author page — vertical portrait with italic caption on the left; a name, a one-line role, a paragraph of biography, three labelled facts, and a contact line on the right.",
+  "fields": [
+    { "key": "portrait", "type": "url",    "description": "Author portrait (3:4)." },
+    { "key": "caption",  "type": "string", "description": "Italic portrait caption." },
+    { "key": "rail",     "type": "string", "description": "Section rail." },
+    { "key": "name",     "type": "string", "description": "Author name." },
+    { "key": "role",     "type": "string", "description": "One-line role." },
+    { "key": "bio",      "type": "string", "description": "Biography paragraph." },
+    { "key": "lives",    "type": "string", "description": "Lives-in value." },
+    { "key": "trained",  "type": "string", "description": "Trained-at value." },
+    { "key": "current",  "type": "string", "description": "Currently value." },
+    { "key": "contact",  "type": "string", "description": "Contact line." }
+  ]
 }

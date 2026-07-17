@@ -1,47 +1,19 @@
 {
-	"name": "Editorial Product Hero",
-	"description": "Magazine-inspired product hero: an oversized serif headline anchors the page while a tall portrait image sits beside it, framed by metadata pulled into a vertical sidebar. For fashion and lifestyle catalogs.",
-	"adapter": {
-		"kind": "shopware-product-hero",
-		"source": "component.vue",
-		"shopware": "shopware-adapter.vue",
-		"css": "component.css"
-	},
-	"fields": [
-		{
-			"key": "eyebrow",
-			"type": "string",
-			"description": "Small contextual label above the live product name."
-		},
-		{
-			"key": "variantLabel",
-			"type": "string",
-			"description": "Label shown above variant selectors."
-		},
-		{
-			"key": "quantityLabel",
-			"type": "string",
-			"description": "Label shown above the quantity stepper."
-		},
-		{
-			"key": "addToCartLabel",
-			"type": "string",
-			"description": "Primary add-to-cart button label."
-		},
-		{
-			"key": "soldOutLabel",
-			"type": "string",
-			"description": "Disabled add-to-cart label when unavailable."
-		},
-		{
-			"key": "shippingNote",
-			"type": "string",
-			"description": "Short shipping or fulfilment note."
-		},
-		{
-			"key": "careNote",
-			"type": "string",
-			"description": "Short care, material, or service note."
-		}
-	]
+  "name": "Editorial Product Hero",
+  "description": "Magazine-inspired product hero: an oversized serif headline anchors the page while a tall portrait image sits beside it, framed by metadata pulled into a vertical sidebar. For fashion and lifestyle catalogs.",
+  "adapter": {
+    "kind": "shopware-product-hero",
+    "source": "component.vue",
+    "shopware": "shopware-adapter.vue",
+    "css": "component.css"
+  },
+  "fields": [
+    { "key": "eyebrow", "type": "string", "description": "Small contextual label above the live product name." },
+    { "key": "variantLabel", "type": "string", "description": "Label shown above variant selectors." },
+    { "key": "quantityLabel", "type": "string", "description": "Label shown above the quantity stepper." },
+    { "key": "addToCartLabel", "type": "string", "description": "Primary add-to-cart button label." },
+    { "key": "soldOutLabel", "type": "string", "description": "Disabled add-to-cart label when unavailable." },
+    { "key": "shippingNote", "type": "string", "description": "Short shipping or fulfilment note." },
+    { "key": "careNote", "type": "string", "description": "Short care, material, or service note." }
+  ]
 }

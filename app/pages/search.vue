@@ -3,21 +3,14 @@ import CardsQuietGridAdapter from "~/components/storefront-studio/cards/quiet-gr
 import SearchRefinedSearchAdapter from "~/components/storefront-studio/search/refined-search/shopware-adapter.vue";
 
 const route = useRoute();
-const searchTerm = computed(() =>
-	typeof route.query.search === "string" ? route.query.search : "",
-);
-const {
-	getElements: products,
-	search: searchProducts,
-	loading,
-} = useProductSearchListing();
+const searchTerm = computed(() => (typeof route.query.search === "string" ? route.query.search : ""));
+const { getElements: products, search: searchProducts, loading } = useProductSearchListing();
 
 async function loadProducts() {
 	await searchProducts({
 		search: searchTerm.value,
 		limit: 24,
-		order:
-			typeof route.query.order === "string" ? route.query.order : "name-asc",
+		order: typeof route.query.order === "string" ? route.query.order : "name-asc",
 	}).catch((error) => {
 		console.warn("[Shopware Experience Studio] Product search failed", error);
 	});
@@ -33,19 +26,19 @@ watch(
 );
 
 const componentFields0 = {
-	eyebrow: "Search",
-	title: "Find Your Piece",
-	helper: "Search by name, material or collection",
-	placeholder: "Enter keywords…",
-	buttonLabel: "Search",
+  "eyebrow": "Search",
+  "title": "Find Your Piece",
+  "helper": "Search by name, material or collection",
+  "placeholder": "Enter keywords…",
+  "buttonLabel": "Search"
 } satisfies Record<string, unknown>;
 const componentFields1 = {
-	rail: "Results",
-	title: "Your Selections",
+  "rail": "Results",
+  "title": "Your Selections"
 } satisfies Record<string, unknown>;
 const componentData1 = {
-	kind: "products",
-	limit: 12,
+  "kind": "products",
+  "limit": 12
 } satisfies Record<string, unknown>;
 </script>
 

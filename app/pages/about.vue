@@ -5,65 +5,64 @@ import StoryAuthorBioAdapter from "~/components/storefront-studio/story/author-b
 import StoryOpeningLineAdapter from "~/components/storefront-studio/story/opening-line/shopware-adapter.vue";
 
 const componentFields0 = {
-	rail: "Our Philosophy",
-	lineA: "Craft",
-	lineB: "Story",
-	lineC: "Experience",
-	points: [
-		{
-			title: "Heritage",
-			body: "Rooted in Berlin’s artisanal traditions since 2015.",
-		},
-		{
-			title: "Craftsmanship",
-			body: "Every piece is hand‑assembled by a small team of makers.",
-		},
-		{
-			title: "Exclusivity",
-			body: "Limited runs ensure each item feels personal.",
-		},
-	],
-	signoff: "Join us in the studio.",
+  "rail": "Our Philosophy",
+  "lineA": "Craft",
+  "lineB": "Story",
+  "lineC": "Experience",
+  "points": [
+    {
+      "title": "Heritage",
+      "body": "Rooted in Berlin’s artisanal traditions since 2015."
+    },
+    {
+      "title": "Craftsmanship",
+      "body": "Every piece is hand‑assembled by a small team of makers."
+    },
+    {
+      "title": "Exclusivity",
+      "body": "Limited runs ensure each item feels personal."
+    }
+  ],
+  "signoff": "Join us in the studio."
 } satisfies Record<string, unknown>;
 const componentFields1 = {
-	portrait:
-		"https://images.unsplash.com/photo-1567016432779-094069958ea5?auto=format&fit=crop&w=1600&q=80",
-	caption: "Founder & Artisan",
-	rail: "Meet the Maker",
-	name: "Lena Fischer",
-	role: "Founder",
-	bio: "Lena grew up sketching in Berlin’s cobblestone streets, turning a lifelong love of metalwork into Studio Berlin’s signature limited‑edition pieces.",
-	lives: "Berlin, Germany",
-	trained: "Apprentice at Bauhaus Metalworks",
-	current: "Head Designer",
-	contact: "contact@studioberlin.com",
+  "portrait": "https://images.unsplash.com/photo-1567016432779-094069958ea5?auto=format&fit=crop&w=1600&q=80",
+  "caption": "Founder & Artisan",
+  "rail": "Meet the Maker",
+  "name": "Lena Fischer",
+  "role": "Founder",
+  "bio": "Lena grew up sketching in Berlin’s cobblestone streets, turning a lifelong love of metalwork into Studio Berlin’s signature limited‑edition pieces.",
+  "lives": "Berlin, Germany",
+  "trained": "Apprentice at Bauhaus Metalworks",
+  "current": "Head Designer",
+  "contact": "contact@studioberlin.com"
 } satisfies Record<string, unknown>;
 const componentFields2 = {
-	rail: "Studio Berlin",
-	wordA: "Artisan",
-	wordB: "Heritage",
-	wordC: "Craft",
-	wordD: "Limited",
-	wordE: "Edition",
-	wordF: "Berlin",
-	wordG: "Studio",
-	wordH: "Story",
-	wordI: "Boutique",
-	wordJ: "Experience",
-	footer: "— Since 2015",
+  "rail": "Studio Berlin",
+  "wordA": "Artisan",
+  "wordB": "Heritage",
+  "wordC": "Craft",
+  "wordD": "Limited",
+  "wordE": "Edition",
+  "wordF": "Berlin",
+  "wordG": "Studio",
+  "wordH": "Story",
+  "wordI": "Boutique",
+  "wordJ": "Experience",
+  "footer": "— Since 2015"
 } satisfies Record<string, unknown>;
 const componentFields3 = {
-	word: "Subscribe",
-	kicker: "Stay Informed",
-	title: "Get the Latest News",
-	body: "Be first to know about new drops and studio events.",
-	placeholder: "Your email address",
-	submit: "Subscribe",
-	perks: [
-		"Exclusive previews",
-		"Invitations to workshops",
-		"Behind‑the‑scenes stories",
-	],
+  "word": "Subscribe",
+  "kicker": "Stay Informed",
+  "title": "Get the Latest News",
+  "body": "Be first to know about new drops and studio events.",
+  "placeholder": "Your email address",
+  "submit": "Subscribe",
+  "perks": [
+    "Exclusive previews",
+    "Invitations to workshops",
+    "Behind‑the‑scenes stories"
+  ]
 } satisfies Record<string, unknown>;
 </script>
 

@@ -30,14 +30,7 @@ const props = withDefaults(
 	},
 );
 
-const {
-	cart,
-	cartItems,
-	subtotal,
-	isEmpty,
-	removeItemById,
-	changeProductQuantity,
-} = useCart();
+const { cart, cartItems, subtotal, isEmpty, removeItemById, changeProductQuantity } = useCart();
 const { getFormattedPrice } = usePrice();
 const NuxtLink = resolveComponent("NuxtLink");
 
@@ -48,12 +41,7 @@ const items = computed(() =>
 	})),
 );
 const subtotalDisplay = computed(() =>
-	cartSubtotalPrice(
-		cart.value,
-		subtotal.value,
-		cartItems.value,
-		getFormattedPrice,
-	),
+	cartSubtotalPrice(cart.value, subtotal.value, cartItems.value, getFormattedPrice),
 );
 
 function handleRemove(id: string) {

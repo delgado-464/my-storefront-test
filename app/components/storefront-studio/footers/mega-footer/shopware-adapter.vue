@@ -27,20 +27,13 @@ const props = withDefaults(
 	}>(),
 	{
 		brand: "Atelier Aalto",
-		brandLine:
-			"Six garments, twice a year. Made one workshop at a time, in Antwerp.",
+		brandLine: "Six garments, twice a year. Made one workshop at a time, in Antwerp.",
 		email: "studio@atelier-aalto.be",
 		address: "Vlaeykensgang 7, B-2000 Antwerp",
 		cols: () => [
 			{
 				label: "Atelier",
-				items: [
-					"About the studio",
-					"Manifesto",
-					"Journal",
-					"Stores",
-					"Stockists",
-				],
+				items: ["About the studio", "Manifesto", "Journal", "Stores", "Stockists"],
 			},
 			{
 				label: "Service",

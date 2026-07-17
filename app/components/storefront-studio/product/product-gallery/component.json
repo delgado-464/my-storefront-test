@@ -1,33 +1,13 @@
 {
-	"name": "Product Gallery",
-	"description": "PDP gallery — left thumbnail rail (with a ghost '+N looks' tile), main stage with caption pill, fade-in zoom badge and chevrons on hover, and a detail panel on the right.",
-	"fields": [
-		{
-			"key": "thumbs",
-			"type": "array<url>",
-			"description": "Four thumbnail URLs."
-		},
-		{
-			"key": "moreLabel",
-			"type": "string",
-			"description": "Ghost tile label (e.g. '+12 looks')."
-		},
-		{ "key": "hero", "type": "url", "description": "Main stage image." },
-		{
-			"key": "captionNo",
-			"type": "string",
-			"description": "Caption pagination string."
-		},
-		{
-			"key": "captionName",
-			"type": "string",
-			"description": "Italic caption (view description)."
-		},
-		{ "key": "side", "type": "url", "description": "Right-side detail image." },
-		{
-			"key": "sideCap",
-			"type": "string",
-			"description": "Italic caption for the side image."
-		}
-	]
+  "name": "Product Gallery",
+  "description": "PDP gallery — left thumbnail rail (with a ghost '+N looks' tile), main stage with caption pill, fade-in zoom badge and chevrons on hover, and a detail panel on the right.",
+  "fields": [
+    { "key": "thumbs",       "type": "array<url>", "description": "Four thumbnail URLs." },
+    { "key": "moreLabel",    "type": "string",     "description": "Ghost tile label (e.g. '+12 looks')." },
+    { "key": "hero",         "type": "url",        "description": "Main stage image." },
+    { "key": "captionNo",    "type": "string",     "description": "Caption pagination string." },
+    { "key": "captionName",  "type": "string",     "description": "Italic caption (view description)." },
+    { "key": "side",         "type": "url",        "description": "Right-side detail image." },
+    { "key": "sideCap",      "type": "string",     "description": "Italic caption for the side image." }
+  ]
 }

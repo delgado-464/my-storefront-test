@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import { getProductName, getProductUrl } from "@shopware/helpers";
+import {
+	getProductName,
+	getProductUrl,
+} from "@shopware/helpers";
 import { computed, resolveComponent } from "vue";
 import type { Schemas } from "#shopware";
 import {

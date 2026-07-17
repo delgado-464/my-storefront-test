@@ -21,8 +21,7 @@ const props = withDefaults(
 		linkComponent?: string | object;
 	}>(),
 	{
-		image:
-			"https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=2200&q=80",
+		image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=2200&q=80",
 		imageAlt: "Editorial atmospheric scene",
 		chapter: "Chapter 04",
 		edition: "Issue №26",
@@ -37,9 +36,7 @@ const props = withDefaults(
 );
 
 const ctaAttrs = computed(() =>
-	props.linkComponent === "a"
-		? { href: props.cta.href }
-		: { to: props.cta.href },
+	props.linkComponent === "a" ? { href: props.cta.href } : { to: props.cta.href },
 );
 </script>
 

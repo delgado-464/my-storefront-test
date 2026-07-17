@@ -1,19 +1,15 @@
 {
-	"name": "Oversized Signup",
-	"description": "Two-column signup with an enormous italic ‘subscribe’ word on the left and a clean form panel on the right.",
-	"fields": [
-		{ "key": "word", "type": "string", "description": "Massive italic word." },
-		{ "key": "kicker", "type": "string", "description": "Right kicker." },
-		{ "key": "title", "type": "string", "description": "Right title." },
-		{ "key": "body", "type": "string", "description": "Right body." },
-		{
-			"key": "placeholder",
-			"type": "string",
-			"description": "Email placeholder."
-		},
-		{ "key": "submit", "type": "string", "description": "Submit label." },
-		{ "key": "perks[0]", "type": "string", "description": "Perk 1." },
-		{ "key": "perks[1]", "type": "string", "description": "Perk 2." },
-		{ "key": "perks[2]", "type": "string", "description": "Perk 3." }
-	]
+  "name": "Oversized Signup",
+  "description": "Two-column signup with an enormous italic ‘subscribe’ word on the left and a clean form panel on the right.",
+  "fields": [
+    { "key": "word",         "type": "string", "description": "Massive italic word." },
+    { "key": "kicker",       "type": "string", "description": "Right kicker." },
+    { "key": "title",        "type": "string", "description": "Right title." },
+    { "key": "body",         "type": "string", "description": "Right body." },
+    { "key": "placeholder",  "type": "string", "description": "Email placeholder." },
+    { "key": "submit",       "type": "string", "description": "Submit label." },
+    { "key": "perks[0]",     "type": "string", "description": "Perk 1." },
+    { "key": "perks[1]",     "type": "string", "description": "Perk 2." },
+    { "key": "perks[2]",     "type": "string", "description": "Perk 3." }
+  ]
 }

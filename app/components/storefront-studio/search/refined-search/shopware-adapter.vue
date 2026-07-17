@@ -22,9 +22,7 @@ withDefaults(
 
 const route = useRoute();
 const router = useRouter();
-const searchTerm = ref(
-	typeof route.query.search === "string" ? route.query.search : "",
-);
+const searchTerm = ref(typeof route.query.search === "string" ? route.query.search : "");
 
 watch(
 	() => route.query.search,

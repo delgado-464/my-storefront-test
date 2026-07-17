@@ -1,43 +1,23 @@
 {
-	"name": "Product Summary",
-	"description": "Full PDP summary block — serif title, italic sub, large price with edition note, masked SVG star bar, three context chips with mono-line icons, two-column description and a spec list.",
-	"adapter": {
-		"kind": "shopware-product-detail",
-		"source": "component.vue",
-		"shopware": "shopware-adapter.vue",
-		"css": "component.css"
-	},
-	"fields": [
-		{ "key": "title", "type": "string", "description": "Product title." },
-		{ "key": "sub", "type": "string", "description": "Italic subtitle." },
-		{ "key": "price", "type": "string", "description": "Price (e.g. €620)." },
-		{
-			"key": "priceNote",
-			"type": "string",
-			"description": "Small note under the price."
-		},
-		{ "key": "rating", "type": "string", "description": "Rating number." },
-		{
-			"key": "ratingCount",
-			"type": "string",
-			"description": "Reviews count (e.g. '(38)')."
-		},
-		{
-			"key": "chips",
-			"type": "array<string>",
-			"description": "Three context chips."
-		},
-		{
-			"key": "description",
-			"type": "string",
-			"description": "Body description (one paragraph)."
-		},
-		{
-			"key": "notes.composition",
-			"type": "string",
-			"description": "Composition row."
-		},
-		{ "key": "notes.fit", "type": "string", "description": "Fit row." },
-		{ "key": "notes.care", "type": "string", "description": "Care row." }
-	]
+  "name": "Product Summary",
+  "description": "Full PDP summary block — serif title, italic sub, large price with edition note, masked SVG star bar, three context chips with mono-line icons, two-column description and a spec list.",
+  "adapter": {
+    "kind": "shopware-product-detail",
+    "source": "component.vue",
+    "shopware": "shopware-adapter.vue",
+    "css": "component.css"
+  },
+  "fields": [
+    { "key": "title",                "type": "string", "description": "Product title." },
+    { "key": "sub",                  "type": "string", "description": "Italic subtitle." },
+    { "key": "price",                "type": "string", "description": "Price (e.g. €620)." },
+    { "key": "priceNote",            "type": "string", "description": "Small note under the price." },
+    { "key": "rating",               "type": "string", "description": "Rating number." },
+    { "key": "ratingCount",          "type": "string", "description": "Reviews count (e.g. '(38)')." },
+    { "key": "chips",                "type": "array<string>", "description": "Three context chips." },
+    { "key": "description",          "type": "string", "description": "Body description (one paragraph)." },
+    { "key": "notes.composition",    "type": "string", "description": "Composition row." },
+    { "key": "notes.fit",            "type": "string", "description": "Fit row." },
+    { "key": "notes.care",           "type": "string", "description": "Care row." }
+  ]
 }

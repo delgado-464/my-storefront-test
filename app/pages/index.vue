@@ -5,118 +5,114 @@ import FeaturesValuePropsAdapter from "~/components/storefront-studio/features/v
 import HeroesFullbleedHeroAdapter from "~/components/storefront-studio/heroes/fullbleed-hero/shopware-adapter.vue";
 import NewsletterOversizedSignupAdapter from "~/components/storefront-studio/newsletter/oversized-signup/shopware-adapter.vue";
 import StoryOpeningLineAdapter from "~/components/storefront-studio/story/opening-line/shopware-adapter.vue";
-const { getElements: products, search: searchProducts } =
-	useProductSearchListing();
+const { getElements: products, search: searchProducts } = useProductSearchListing();
 
 await searchProducts({
 	limit: 8,
 	order: "name-asc",
-}).catch((error) => {
+	}).catch((error) => {
 	console.warn("[Shopware Experience Studio] Product listing failed", error);
 });
 const componentFields0 = {
-	image:
-		"https://images.unsplash.com/photo-1567016432779-094069958ea5?auto=format&fit=crop&w=1600&q=80",
-	chapter: "Studio Berlin",
-	edition: "2024",
-	coord: "Berlin",
-	eyebrow: "Studio",
-	titleA: "Crafted",
-	titleB: "Limited Editions",
-	cta: {
-		label: "Explore Collection",
-		href: "/",
-	},
-	byline:
-		"Handcrafted lighting that turns intimate spaces into timeless studios.",
+  "image": "https://images.unsplash.com/photo-1567016432779-094069958ea5?auto=format&fit=crop&w=1600&q=80",
+  "chapter": "Studio Berlin",
+  "edition": "2024",
+  "coord": "Berlin",
+  "eyebrow": "Studio",
+  "titleA": "Crafted",
+  "titleB": "Limited Editions",
+  "cta": {
+    "label": "Explore Collection",
+    "href": "/"
+  },
+  "byline": "Handcrafted lighting that turns intimate spaces into timeless studios."
 } satisfies Record<string, unknown>;
 const componentFields1 = {
-	rail: "Our Story",
-	lineA: "Handmade",
-	lineB: "Limited",
-	lineC: "Experience",
-	points: [
-		{
-			title: "Artisan Craft",
-			body: "Each piece is meticulously handcrafted in Berlin.",
-		},
-		{
-			title: "Limited Runs",
-			body: "Only a handful of editions ensure exclusivity.",
-		},
-		{
-			title: "Immersive Studio",
-			body: "Visit our atelier for a behind‑the‑scenes look.",
-		},
-	],
-	signoff: "Discover the difference.",
+  "rail": "Our Story",
+  "lineA": "Handmade",
+  "lineB": "Limited",
+  "lineC": "Experience",
+  "points": [
+    {
+      "title": "Artisan Craft",
+      "body": "Each piece is meticulously handcrafted in Berlin."
+    },
+    {
+      "title": "Limited Runs",
+      "body": "Only a handful of editions ensure exclusivity."
+    },
+    {
+      "title": "Immersive Studio",
+      "body": "Visit our atelier for a behind‑the‑scenes look."
+    }
+  ],
+  "signoff": "Discover the difference."
 } satisfies Record<string, unknown>;
 const componentFields2 = {
-	rail: "Featured",
-	title: "New Arrivals",
-	intro: "Discover the latest limited‑edition pieces.",
+  "rail": "Featured",
+  "title": "New Arrivals",
+  "intro": "Discover the latest limited‑edition pieces."
 } satisfies Record<string, unknown>;
 const componentData2 = {
-	kind: "products",
-	limit: 4,
+  "kind": "products",
+  "limit": 4
 } satisfies Record<string, unknown>;
 const componentFields3 = {
-	image:
-		"https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1600&q=80",
-	stamp: "✓",
-	rail: "Why Choose Us",
-	titleA: "Artisan",
-	titleB: "Craft",
-	props: [
-		{
-			title: "Hand‑Finished",
-			body: "Every detail is refined by skilled makers.",
-		},
-		{
-			title: "Sustainable",
-			body: "Materials sourced responsibly for lasting beauty.",
-		},
-		{
-			title: "Story‑Driven",
-			body: "Each collection tells a unique narrative.",
-		},
-		{
-			title: "Limited Editions",
-			body: "Each piece is produced in a small run, ensuring exclusivity.",
-		},
-	],
-	metric: {
-		number: "12",
-		label: "Months of Craft",
-		sub: "From concept to final piece",
-	},
+  "image": "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1600&q=80",
+  "stamp": "✓",
+  "rail": "Why Choose Us",
+  "titleA": "Artisan",
+  "titleB": "Craft",
+  "props": [
+    {
+      "title": "Hand‑Finished",
+      "body": "Every detail is refined by skilled makers."
+    },
+    {
+      "title": "Sustainable",
+      "body": "Materials sourced responsibly for lasting beauty."
+    },
+    {
+      "title": "Story‑Driven",
+      "body": "Each collection tells a unique narrative."
+    },
+    {
+      "title": "Limited Editions",
+      "body": "Each piece is produced in a small run, ensuring exclusivity."
+    }
+  ],
+  "metric": {
+    "number": "12",
+    "label": "Months of Craft",
+    "sub": "From concept to final piece"
+  }
 } satisfies Record<string, unknown>;
 const componentFields4 = {
-	rail: "Studio",
-	wordA: "Craft",
-	wordB: "Story",
-	wordC: "Experience",
-	wordD: "Heritage",
-	wordE: "Passion",
-	wordF: "Limited",
-	wordG: "Edition",
-	wordH: "Berlin",
-	wordI: "Artisan",
-	wordJ: "Boutique",
-	footer: "— Studio Berlin",
+  "rail": "Studio",
+  "wordA": "Craft",
+  "wordB": "Story",
+  "wordC": "Experience",
+  "wordD": "Heritage",
+  "wordE": "Passion",
+  "wordF": "Limited",
+  "wordG": "Edition",
+  "wordH": "Berlin",
+  "wordI": "Artisan",
+  "wordJ": "Boutique",
+  "footer": "— Studio Berlin"
 } satisfies Record<string, unknown>;
 const componentFields5 = {
-	word: "Subscribe",
-	kicker: "Stay Updated",
-	title: "Join Our Studio",
-	body: "Get exclusive news on limited editions and upcoming workshops.",
-	placeholder: "Your email address",
-	submit: "Subscribe",
-	perks: [
-		"Early access to drops",
-		"Invitations to studio events",
-		"Behind‑the‑scenes stories",
-	],
+  "word": "Subscribe",
+  "kicker": "Stay Updated",
+  "title": "Join Our Studio",
+  "body": "Get exclusive news on limited editions and upcoming workshops.",
+  "placeholder": "Your email address",
+  "submit": "Subscribe",
+  "perks": [
+    "Early access to drops",
+    "Invitations to studio events",
+    "Behind‑the‑scenes stories"
+  ]
 } satisfies Record<string, unknown>;
 </script>
 

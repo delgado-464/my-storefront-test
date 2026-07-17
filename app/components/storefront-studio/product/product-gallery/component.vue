@@ -21,11 +21,13 @@ const props = withDefaults(
 			"https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?auto=format&fit=crop&w=240&q=70",
 		],
 		moreLabel: "+12 looks",
-		hero: "https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=1400&q=80",
+		hero:
+			"https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=1400&q=80",
 		heroAlt: "Featured view",
 		captionNo: "View 1 / 5",
 		captionName: "Front, in natural light",
-		side: "https://images.unsplash.com/photo-1556905200-279565513a2d?auto=format&fit=crop&w=900&q=80",
+		side:
+			"https://images.unsplash.com/photo-1556905200-279565513a2d?auto=format&fit=crop&w=900&q=80",
 		sideAlt: "",
 		sideCap: "Detail · the hand-finished sleeve",
 	},
@@ -47,9 +49,7 @@ const heroSrc = computed(() => {
 	return thumb.replace(/w=\d+/, "w=1400");
 });
 
-const captionLabel = computed(
-	() => `View ${activeIndex.value + 1} / ${props.thumbs.length}`,
-);
+const captionLabel = computed(() => `View ${activeIndex.value + 1} / ${props.thumbs.length}`);
 
 function select(index: number) {
 	if (index < 0 || index >= props.thumbs.length) return;

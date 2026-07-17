@@ -2,11 +2,7 @@
 import { getProductName } from "@shopware/helpers";
 import { computed } from "vue";
 import type { Schemas } from "#shopware";
-import {
-	productPrice,
-	productRating,
-	productRatingCount,
-} from "../../lib/shopware-data";
+import { productPrice, productRating, productRatingCount } from "../../lib/shopware-data";
 import ProductSummary from "./component.vue";
 
 defineOptions({ inheritAttrs: false });
@@ -24,24 +20,13 @@ const props = withDefaults(
 const { getFormattedPrice } = usePrice();
 
 const translated = computed(() => props.product.translated ?? {});
-const title = computed(
-	() => getProductName({ product: props.product }) || props.product.name || "",
-);
-const sub = computed(
-	() =>
-		translated.value.metaTitle ||
-		props.product.manufacturer?.translated?.name ||
-		"",
-);
-const description = computed(
-	() => translated.value.description || translated.value.metaDescription || "",
-);
+const title = computed(() => getProductName({ product: props.product }) || props.product.name || "");
+const sub = computed(() => translated.value.metaTitle || props.product.manufacturer?.translated?.name || "");
+const description = computed(() => translated.value.description || translated.value.metaDescription || "");
 const price = computed(() => productPrice(props.product, getFormattedPrice));
 const rating = computed(() => productRating(props.product));
 const ratingCount = computed(() => productRatingCount(props.product));
-const delivery = computed(
-	() => props.product.deliveryTime?.translated?.name || "Ready soon",
-);
+const delivery = computed(() => props.product.deliveryTime?.translated?.name || "Ready soon");
 const composition = computed(
 	() =>
 		props.product.properties
@@ -60,9 +45,7 @@ const fit = computed(
 const chips = computed(() => [
 	props.product.available ? "Available" : "Limited availability",
 	delivery.value,
-	props.product.productNumber
-		? `No. ${props.product.productNumber}`
-		: "Shopware product",
+	props.product.productNumber ? `No. ${props.product.productNumber}` : "Shopware product",
 ]);
 
 const notes = computed(() => ({

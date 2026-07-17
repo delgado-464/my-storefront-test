@@ -1,29 +1,17 @@
 {
-	"name": "Refined Search",
-	"description": "A focused search page control with editorial heading, helper text, a large query input, and a submit button. Use on product search routes before the result grid.",
-	"adapter": {
-		"kind": "shopware-search-form",
-		"source": "component.vue",
-		"shopware": "shopware-adapter.vue",
-		"css": "component.css"
-	},
-	"fields": [
-		{ "key": "eyebrow", "type": "string", "description": "Small top label." },
-		{ "key": "title", "type": "string", "description": "Search page heading." },
-		{
-			"key": "helper",
-			"type": "string",
-			"description": "Short guidance below the heading."
-		},
-		{
-			"key": "placeholder",
-			"type": "string",
-			"description": "Input placeholder text."
-		},
-		{
-			"key": "buttonLabel",
-			"type": "string",
-			"description": "Submit button label."
-		}
-	]
+  "name": "Refined Search",
+  "description": "A focused search page control with editorial heading, helper text, a large query input, and a submit button. Use on product search routes before the result grid.",
+  "adapter": {
+    "kind": "shopware-search-form",
+    "source": "component.vue",
+    "shopware": "shopware-adapter.vue",
+    "css": "component.css"
+  },
+  "fields": [
+    { "key": "eyebrow", "type": "string", "description": "Small top label." },
+    { "key": "title", "type": "string", "description": "Search page heading." },
+    { "key": "helper", "type": "string", "description": "Short guidance below the heading." },
+    { "key": "placeholder", "type": "string", "description": "Input placeholder text." },
+    { "key": "buttonLabel", "type": "string", "description": "Submit button label." }
+  ]
 }

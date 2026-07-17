@@ -58,9 +58,7 @@ const emit = defineEmits<{
 	updateQuantity: [id: string, quantity: number];
 }>();
 
-const empty = computed(() =>
-	props.isEmpty != null ? props.isEmpty : props.items.length === 0,
-);
+const empty = computed(() => (props.isEmpty != null ? props.isEmpty : props.items.length === 0));
 function linkAttrs(href: LinkTarget) {
 	return props.linkComponent === "a" ? { href } : { to: href };
 }

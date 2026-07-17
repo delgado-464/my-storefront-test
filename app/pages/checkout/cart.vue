@@ -3,15 +3,15 @@ import CartEditorialCartAdapter from "~/components/storefront-studio/cart/editor
 
 useCart();
 const cartFields = {
-	eyebrow: "Your Cart",
-	title: "Your Selections",
-	emptyMessage: "Your cart is empty – start adding some pieces.",
-	continueLabel: "Continue Shopping",
-	subtotalLabel: "Subtotal",
-	subtotal: "$0.00",
-	taxNote: "Taxes calculated at checkout",
-	checkoutLabel: "Proceed to Checkout",
-	goToCartLabel: "View Cart",
+  "eyebrow": "Your Cart",
+  "title": "Your Selections",
+  "emptyMessage": "Your cart is empty – start adding some pieces.",
+  "continueLabel": "Continue Shopping",
+  "subtotalLabel": "Subtotal",
+  "subtotal": "$0.00",
+  "taxNote": "Taxes calculated at checkout",
+  "checkoutLabel": "Proceed to Checkout",
+  "goToCartLabel": "View Cart"
 } satisfies Record<string, unknown>;
 </script>
 
